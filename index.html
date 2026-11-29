@@ -1564,7 +1564,7 @@ if(cloud){loadCloud().finally(()=>{try{render()}catch(e){console.error('Cloud re
  const adminSession=async()=>{
   if(!cloud?.auth)return null;
   const {data,error}=await cloud.auth.getUser();
-  if(error||!data?.user||data.user.id!==ADMIN_UID||String(data.user.email||'').toLowerCase()!==ADMIN_EMAIL)return null;
+  if(error||!data?.user||String(data.user.email||'').toLowerCase()!==ADMIN_EMAIL)return null;
   return data.user;
  };
  // Replace persistence with an authenticated Supabase write; localStorage is only an offline cache.
@@ -1601,7 +1601,7 @@ if(cloud){loadCloud().finally(()=>{try{render()}catch(e){console.error('Cloud re
    if(!cloud?.auth)throw new Error('ไม่สามารถเชื่อมต่อ Supabase Auth ได้');
    const {data,error}=await cloud.auth.signInWithPassword({email,password});
    if(error)throw new Error('Supabase Auth ปฏิเสธการเข้าสู่ระบบ: '+error.message);
-   if(!data?.user||data.user.id!==ADMIN_UID||String(data.user.email||'').toLowerCase()!==ADMIN_EMAIL){await cloud.auth.signOut();throw new Error('บัญชีนี้ไม่มีสิทธิ์ Admin (UID ไม่ตรงกับบัญชีที่อนุญาต)');}
+   if(!data?.user||String(data.user.email||'').toLowerCase()!==ADMIN_EMAIL){await cloud.auth.signOut();throw new Error('บัญชีนี้ไม่มีสิทธิ์ Admin (UID ไม่ตรงกับบัญชีที่อนุญาต)');}
    isAdmin=true;window.isAdmin=true;user=data.user;document.body.classList.add('isadmin');
    closeModal();await window.loadCloud();render();toast('เข้าสู่ระบบ Admin ผ่าน Supabase Auth สำเร็จ');
   }catch(e){isAdmin=false;window.isAdmin=false;user=null;document.body.classList.remove('isadmin');if(err)err.textContent=e.message||'เข้าสู่ระบบไม่สำเร็จ';console.error(e);}
@@ -1676,6 +1676,303 @@ if(cloud){loadCloud().finally(()=>{try{render()}catch(e){console.error('Cloud re
  `;document.head.appendChild(style);
  const oldRender=window.render;window.render=function(){oldRender();renderGlobalRanking();renderHistoricalTeams()};
  try{render();renderGlobalRanking();renderHistoricalTeams()}catch(e){console.warn('League patch render:',e)}
+})();
+</script>
+
+
+<!-- CRUCIBLE CUP mobile + persistence reliability patch -->
+<style id="crucible-mobile-patch">
+:root{--mobile-bg:#f5f5f7;--mobile-panel:#fff;--mobile-ink:#29283f}
+html,body{width:100%;max-width:100%;overflow-x:hidden;-webkit-text-size-adjust:100%;overscroll-behavior-x:none}
+button,a,input,select,textarea{touch-action:manipulation}
+input,select,textarea{font-size:16px!important}
+img{max-width:100%}
+.match .versus{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:5px}
+.match .club{min-width:0;overflow-wrap:anywhere}
+.match .score{min-width:74px}
+#myTeamMatches .match{margin:8px 0}
+#miniStandings{border-radius:12px;padding:6px;background:linear-gradient(135deg,#D29D71 0%,#32314D 100%)}#miniStandings .rankrow{color:#fff!important;border-bottom-color:#ffffff35!important}#miniStandings .ranknum,#miniStandings .rankrow strong{color:#fff!important}\n.feature-card{margin-top:12px;border:1px solid #e6e5ec;border-radius:15px;background:#fff;padding:15px;box-shadow:0 3px 14px #20203a0a}
+.feature-card h2{font-size:15px;margin:0 0 10px}
+.feature-card .field{margin:8px 0}
+.feature-actions{display:flex;gap:8px;flex-wrap:wrap}
+.feature-actions .btn{flex:1;min-width:120px}
+.theme-toggle{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #e9e7ee}
+.theme-switch{border:0;border-radius:30px;width:58px;height:32px;padding:4px;background:#d6d5df;display:flex;align-items:center;justify-content:flex-start}
+.theme-switch span{width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 4px #0002;transition:transform .2s}
+body[data-theme="pastel"]{--bg:#f5f0fa;--text:#35304a;background:#f5f0fa!important}
+body[data-theme="pastel"] .card,body[data-theme="pastel"] .feature-card{background:#fff9ff!important;border-color:#e7dff0!important}
+body[data-theme="dark"]{--bg:#171827;--text:#f2f0fa;background:#171827!important;color:#f2f0fa!important}
+body[data-theme="dark"] .wrap{color:#f2f0fa}
+body[data-theme="dark"] .card,body[data-theme="dark"] .feature-card,body[data-theme="dark"] .teamcard{background:#25263a!important;color:#f2f0fa!important;border-color:#3c3d55!important}
+body[data-theme="dark"] .card h2,body[data-theme="dark"] .feature-card h2,body[data-theme="dark"] .teamcard b{color:#f2f0fa!important}
+body[data-theme="dark"] .card .muted,body[data-theme="dark"] .card .foot,body[data-theme="dark"] .feature-card .foot{color:#c1bfd2!important}
+body[data-theme="dark"] .field input,body[data-theme="dark"] .field select,body[data-theme="dark"] .field textarea,body[data-theme="dark"] input.control,body[data-theme="dark"] select.control,body[data-theme="dark"] textarea.control{background:#191a2b!important;color:#fff!important;border-color:#555670!important}
+body[data-theme="dark"] .rankrow{color:#f2f0fa}
+body[data-theme="dark"] .match{background:#25263a!important;color:#f2f0fa!important;border-color:#3c3d55!important}
+body[data-theme="dark"] .match .club,body[data-theme="dark"] .match .score{color:#f2f0fa!important}
+body[data-theme="dark"] .tablewrap{background:#25263a;border-color:#3c3d55}
+body[data-theme="dark"] table,body[data-theme="dark"] td{color:#f2f0fa}
+body[data-theme="dark"] th{background:#303149!important;color:#d8d5e5!important}
+body[data-theme="dark"] .drawer,body[data-theme="dark"] .modal,body[data-theme="dark"] .matchdetail{background:#25263a!important;color:#f2f0fa!important}
+body[data-theme="dark"] .navitem{color:#f2f0fa!important}
+body[data-theme="dark"] .bottom{background:#202136!important}
+body[data-theme="dark"] .match-section-head{color:#28243a!important}
+.feature-team{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #eee}
+.feature-team img{width:36px;height:36px;object-fit:contain}
+.qr-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.qr-pair>div{text-align:center;min-width:0}
+.qr-pair img{width:min(100%,180px);aspect-ratio:1;object-fit:contain;background:#fff;border:1px solid #e5e5ed;border-radius:12px;padding:6px}
+@media(max-width:700px){
+ .wrap{padding-left:10px!important;padding-right:10px!important}
+ .top{padding-left:9px!important;padding-right:9px!important}
+ .brandmark img{width:30px!important;height:30px!important}
+ .hero .hero-logos img{width:48px!important;height:48px!important}
+ .card{padding:13px!important}
+ .match{padding:11px 8px!important}
+ .match .club{font-size:10px!important}
+ .match .crest{width:25px!important;height:25px!important}
+ .match .score{font-size:16px!important;min-width:65px!important}
+ .tablewrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+ .bottominner{padding:0 5px}
+ .bottom .tab{min-width:0!important;flex:1}
+ .qr-pair{grid-template-columns:1fr 1fr}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<script id="crucible-mobile-persistence-v1">
+(function(){
+ 'use strict';
+ const $=id=>document.getElementById(id);
+ const ADMIN_EMAIL='galactus.xc@gmail.com';
+ const TEAM_IDS=['c1','c2','c3','c4','c5','c6','c7','c8'];
+ const TEAM_NAMES=['KAI KFC','แจกแต้มxเด็กสานฝัน','STP FC','AMSxHumanFC','อุเทน','F.O.P.','เสี่ยพลสั่งลุย','ราชันขุนขาว'];
+ const escx=v=>typeof esc==='function'?esc(v):String(v??'');
+ const safeState=()=>{state.preferences=state.preferences||{};state.preferences.notificationEnabled=state.preferences.notificationEnabled!==false;state.preferences.theme=state.preferences.theme||'normal';state.extraAnnouncements=state.extraAnnouncements||[];state.favoriteTeam=state.favoriteTeam||'';};
+ safeState();
+ let writeQueue=Promise.resolve(),lastNoticeCount=0;
+ function isAdminUser(u){return !!u&&String(u.email||'').trim().toLowerCase()===ADMIN_EMAIL;}
+ async function requireAdmin(){
+  if(!cloud?.auth)throw new Error('ไม่พบการเชื่อมต่อ Supabase Auth');
+  const {data,error}=await cloud.auth.getUser();
+  if(error||!isAdminUser(data?.user))throw new Error('บัญชีนี้ไม่มีสิทธิ์ Admin กรุณาเข้าสู่ระบบด้วย '+ADMIN_EMAIL);
+  return data.user;
+ }
+ window.adminAction=function(){
+  if(isAdmin){go('inbox');return;}
+  openModal(`<h2>🔐 Admin Login</h2><p class="foot">เข้าสู่ระบบผู้ดูแล CRUCIBLE CUP ผ่าน Supabase Auth</p><div class="field"><label>User (Email)</label><input id="adminLoginEmail" class="control" type="email" value="${ADMIN_EMAIL}" autocomplete="username"></div><div class="field"><label>Password</label><input id="adminLoginPassword" class="control" type="password" autocomplete="current-password" placeholder="รหัสผ่าน Supabase Auth"></div><p id="loginError" class="foot" role="alert"></p><button class="btn primary" id="adminLoginSubmit" onclick="login()">เข้าสู่ระบบ Admin</button><button class="btn" onclick="closeModal()">ยกเลิก</button>`);
+ };
+ window.login=async function(){
+  const email=($('adminLoginEmail')?.value||'').trim().toLowerCase(),password=$('adminLoginPassword')?.value||'',err=$('loginError'),btn=$('adminLoginSubmit');
+  if(email!==ADMIN_EMAIL){if(err)err.textContent='อนุญาตเฉพาะบัญชี '+ADMIN_EMAIL;return;}
+  if(!password){if(err)err.textContent='กรุณากรอกรหัสผ่าน';return;}
+  if(btn){btn.disabled=true;btn.textContent='กำลังตรวจสอบ...';}
+  try{
+   if(!cloud?.auth)throw new Error('ไม่สามารถเชื่อมต่อ Supabase Auth');
+   const {data,error}=await cloud.auth.signInWithPassword({email,password});
+   if(error)throw error;
+   if(!isAdminUser(data?.user)){await cloud.auth.signOut();throw new Error('บัญชีนี้ไม่มีสิทธิ์ Admin');}
+   isAdmin=true;window.isAdmin=true;user=data.user;document.body.classList.add('isadmin');
+   closeModal();await window.loadCloud();render();toast('เข้าสู่ระบบ Admin สำเร็จ');
+  }catch(e){isAdmin=false;window.isAdmin=false;user=null;document.body.classList.remove('isadmin');if(err)err.textContent=e.message||'เข้าสู่ระบบไม่สำเร็จ';}
+  finally{if(btn){btn.disabled=false;btn.textContent='เข้าสู่ระบบ Admin';}}
+ };
+ window.logout=async function(){try{await cloud?.auth?.signOut()}catch(e){console.warn(e)}isAdmin=false;window.isAdmin=false;user=null;document.body.classList.remove('isadmin');render();toast('ออกจากระบบ Admin แล้ว')};
+ window.saveCloud=async function(){
+  await requireAdmin();
+  const payload={...state};delete payload.messages;
+  writeQueue=writeQueue.then(async()=>{
+   const {error}=await cloud.from('league_state').upsert({id:1,data:payload,updated_at:new Date().toISOString()},{onConflict:'id'});
+   if(error)throw error;
+  });
+  await writeQueue;
+  return true;
+ };
+ window.save=async function(){
+  try{localStorage.setItem('crucible3-state',JSON.stringify(state))}catch(e){console.warn('Local cache unavailable',e)}
+  try{if(isAdmin)await window.saveCloud();}catch(e){console.error('Cloud save failed',e);toast('บันทึกออนไลน์ไม่สำเร็จ: '+(e.message||'ตรวจสอบ RLS'));return false;}
+  try{render();}catch(e){console.warn(e)}
+  return true;
+ };
+ window.loadCloud=async function(){
+  if(!cloud)return false;
+  const {data,error}=await cloud.from('league_state').select('data').eq('id',1).maybeSingle();
+  if(error)throw error;
+  if(data?.data){
+   const msgs=state.messages||[];
+   state={...state,...data.data,messages:msgs};
+   seedState();safeState();
+  }
+  try{localStorage.setItem('crucible3-state',JSON.stringify(state))}catch(_){}
+  if(isAdmin){
+   const inbox=await cloud.from('league_inbox').select('id,type,name,message,submitted_at').order('submitted_at',{ascending:false});
+   if(!inbox.error)state.messages=[...(inbox.data||[]).map(m=>({remoteId:m.id,type:m.type,name:m.name,text:m.message,time:new Date(m.submitted_at).toLocaleString('th-TH')})),...(state.messages||[]).filter(m=>!m.remoteId)];
+  }
+  if(typeof render==='function')render();
+  renderAddedFeatures();
+  return true;
+ };
+ // Use the server as canonical data for every visitor, then subscribe to the same shared row.
+ async function startCloudSync(){
+  if(!cloud)return;
+  try{await window.loadCloud()}catch(e){console.error('Initial Supabase read failed',e);toast('โหลดข้อมูลกลางไม่สำเร็จ กรุณาตรวจสอบ Supabase SELECT policy')}
+  try{
+   cloud.channel('crucible-state-mobile-v1').on('postgres_changes',{event:'*',schema:'public',table:'league_state',filter:'id=eq.1'},async payload=>{
+    if(payload?.new?.data){const msgs=state.messages||[];state={...state,...payload.new.data,messages:msgs};seedState();safeState();try{localStorage.setItem('crucible3-state',JSON.stringify(state))}catch(_){}render();renderAddedFeatures();const noticeCount=(typeof visibleNotifications==='function'?visibleNotifications().length:(typeof currentNotifications==='function'?currentNotifications().length:0));if(noticeCount>lastNoticeCount)playNoticeIfEnabled();lastNoticeCount=noticeCount;}
+   }).subscribe();
+  }catch(e){console.warn('Realtime subscription:',e)}
+  try{await trackVisitor()}catch(e){console.warn('Visitor counter:',e)}
+ }
+ function applyTheme(){
+  const t=state.preferences.theme||'normal';
+  document.body.dataset.theme=t==='dark'?'dark':t==='pastel'?'pastel':'normal';
+ }
+ window.cycleCrucibleTheme=function(){
+  const order=['normal','pastel','dark'],cur=state.preferences.theme||'normal';
+  state.preferences.theme=order[(order.indexOf(cur)+1)%order.length];applyTheme();save();
+  toast(state.preferences.theme==='normal'?'โหมดปกติ':state.preferences.theme==='pastel'?'โหมดพาสเทล':'โหมดมืด');
+ };
+ window.toggleCrucibleNotifications=function(on){
+  state.preferences.notificationEnabled=!!on;save();toast(on?'เปิดการแจ้งเตือนแล้ว':'ปิดการแจ้งเตือนและเสียงแล้ว');
+ };
+ function playNoticeIfEnabled(){
+  if(!state.preferences.notificationEnabled)return;
+  try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const c=new C(),o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=880;g.gain.setValueAtTime(.0001,c.currentTime);g.gain.exponentialRampToValueAtTime(.07,c.currentTime+.02);g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+.22);o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+.24);o.onended=()=>c.close()}catch(e){}
+ }
+ function teamOptions(){return TEAM_IDS.map((id,i)=>{const t=(state.teams||[]).find(x=>x.id===id);return `<option value="${id}" ${state.favoriteTeam===id?'selected':''}>${escx(t?.name||TEAM_NAMES[i])}</option>`}).join('')}
+ function teamScheduleHtml(){
+  if(!state.favoriteTeam)return '<div class="empty">เลือกทีมโปรด 1 ทีม เพื่อดูโปรแกรมการแข่งขันทั้งหมดของทีม</div>';
+  const ms=typeof schedule==='function'?schedule():[];
+  const mine=ms.filter(m=>m.a===state.favoriteTeam||m.b===state.favoriteTeam);
+  if(!mine.length)return '<div class="empty">ยังไม่มีโปรแกรมของทีมนี้</div>';
+  let current='';
+  return mine.map(m=>{
+   const day=({'2026-11-29':'วันอาทิตย์ที่ 29 พฤศจิกายน 2569','2026-12-05':'วันเสาร์ที่ 5 ธันวาคม 2569','2026-12-06':'วันอาทิตย์ที่ 6 ธันวาคม 2569'})[m.date]||m.date;
+   const head=day!==current?(current=day,`<div class="foot" style="font-weight:800;margin-top:12px">${day}</div>`):'';
+   const other=m.a===state.favoriteTeam?m.b:m.a,t=(state.teams||[]).find(x=>x.id===other);
+   return `${head}<div class="feature-team"><img src="${escx(t?.logo||'')}" alt=""><div style="flex:1;min-width:0"><b>${escx(t?.name||other)}</b><div class="foot">${escx(m.start||'')}–${escx(m.end||'')} น. · ${m.homeScore!=null&&m.awayScore!=null?`${m.homeScore}-${m.awayScore}`:'รอแข่งขัน'}</div></div></div>`;
+  }).join('');
+ }
+ function addFeatureCards(){
+  const home=$('home');if(!home||$('cruciblePersonalFeatures'))return;
+  const wrap=document.createElement('section');wrap.id='cruciblePersonalFeatures';
+  wrap.innerHTML=`
+   <section class="feature-card"><div class="cardhead"><h2>⭐ My Team · ทีมโปรด/ทีมของฉัน</h2><span class="pill">เลือกได้ 1 ทีม</span></div><div class="field"><label>เลือกทีมที่ลงแข่งขันในซีซั่นนี้</label><select id="favoriteTeamSelect" class="control"><option value="">เลือกทีม</option>${teamOptions()}</select></div><div id="myTeamMatches">${teamScheduleHtml()}</div></section>
+   <section class="feature-card"><div class="cardhead"><h2>👥 สถิติผู้ชมวันนี้</h2><span class="pill">08:00–07:59 น.</span></div><div id="dailyVisitorCount" style="font:900 32px Inter;color:#b9784d">—</div><p class="foot">นับผู้เข้าชมไม่ซ้ำตามอุปกรณ์ในรอบวันของประเทศไทย</p></section>
+   <section class="feature-card"><div class="cardhead"><h2>⚙️ การตั้งค่าการใช้งาน</h2></div>
+    <div class="theme-toggle"><div><b>ธีมแพลตฟอร์ม</b><div class="foot">ปกติ → พาสเทล → มืด</div></div><button class="btn sm" onclick="cycleCrucibleTheme()">เปลี่ยนธีม</button></div>
+    <div class="theme-toggle"><div><b>การแจ้งเตือน</b><div class="foot">ปิดทั้งข้อความแจ้งเตือนและเสียง</div></div><input id="notifyEnabledToggle" type="checkbox" ${state.preferences.notificationEnabled?'checked':''} onchange="toggleCrucibleNotifications(this.checked)"></div>
+   </section>
+   <section class="feature-card"><div class="cardhead"><h2>🎵 ขอเลื่อน / ขอเพลงประจำแมตช์</h2></div><div class="field"><label>ทีม</label><select id="matchRequestTeam" class="control">${teamOptions()}</select></div><div class="field"><label>ข้อความถึงแอดมิน / เพลงที่ต้องการ</label><textarea id="matchRequestText" class="control" rows="3" placeholder="ระบุเหตุผลที่ขอเลื่อน หรือชื่อเพลงและรายละเอียด"></textarea></div><button class="btn primary" onclick="sendMatchRequest()">ส่งข้อความถึง Admin</button></section>
+   <section class="feature-card"><div class="cardhead"><h2>⚽ ONANA PLAY · เข้ากลุ่มเตะบอลวันปกติ</h2></div><img src="images/menubox6.webp" alt="ONANA PLAY" style="display:block;width:100%;max-height:150px;object-fit:cover;border-radius:12px;margin:8px 0"><p class="foot">ติดตามข่าวสารการเตะบอล ณ สนามสาธิต มช. ทุกวันพุธ ศุกร์ เสาร์ และอาทิตย์</p><div class="qr-pair"><div><img src="images/qrcodeonana.webp" alt="QR Facebook group"><p><a href="https://www.facebook.com/groups/satitcmu/" target="_blank" rel="noopener">Facebook Group ↗</a></p></div><div><img src="images/qrcodeonanaline.webp" alt="QR LINE"><p><a href="https://line.me/ti/p/YH_uV3xRRK" target="_blank" rel="noopener">LINE Group ↗</a></p></div></div><button class="btn" onclick="this.closest('.feature-card').remove()">ปิดหน้าต่างนี้</button></section>
+  `;
+  home.appendChild(wrap);
+  $('favoriteTeamSelect')?.addEventListener('change',e=>{state.favoriteTeam=e.target.value;save();renderAddedFeatures()});
+  applyTheme();
+ }
+ window.sendMatchRequest=async function(){
+  const teamId=$('matchRequestTeam')?.value,body=$('matchRequestText')?.value.trim(),team=(state.teams||[]).find(t=>t.id===teamId);
+  if(!body)return toast('กรุณากรอกข้อความก่อนส่ง');
+  if(!cloud)return toast('ยังไม่ได้เชื่อมต่อระบบออนไลน์');
+  const {error}=await cloud.from('league_inbox').insert({type:'match_request',name:team?.name||teamId||'ไม่ระบุทีม',message:body});
+  if(error){console.error(error);toast('ส่งข้อความไม่สำเร็จ กรุณาตรวจสอบสิทธิ์ INSERT ของ league_inbox');return;}
+  $('matchRequestText').value='';toast('ส่งข้อความถึง Admin แล้ว');
+ };
+ function renderAddedFeatures(){
+  safeState();
+  if(!$('cruciblePersonalFeatures'))addFeatureCards();
+  const sel=$('favoriteTeamSelect');if(sel&&sel.value!==state.favoriteTeam)sel.value=state.favoriteTeam;
+  const my=$('myTeamMatches');if(my)my.innerHTML=teamScheduleHtml();
+  const nt=$('notifyEnabledToggle');if(nt)nt.checked=state.preferences.notificationEnabled;
+  applyTheme();
+ }
+ async function trackVisitor(){
+  if(!cloud?.rpc)return;
+  let id=localStorage.getItem('crucible-device-id');
+  if(!id){id=(crypto?.randomUUID?crypto.randomUUID():('d-'+Date.now()+'-'+Math.random().toString(36).slice(2)));localStorage.setItem('crucible-device-id',id);}
+  const {data,error}=await cloud.rpc('track_crucible_daily_visitor',{p_device_id:id});
+  if(error)throw error;
+  const el=$('dailyVisitorCount');if(el)el.textContent=String(data??'—');
+ }
+ // In all match cards, show kickoff interval instead of the generic VS label.
+ const previousMatchHTML=window.matchHTML;
+ if(typeof previousMatchHTML==='function')window.matchHTML=function(m){
+  let html=previousMatchHTML(m);
+  const label=`${m.start||''}–${m.end||''}`;
+  return html.replace('class="score">VS</div>',`class="score">${escx(label)}</div>`);
+ };
+ // Announce currently recorded match results to every visitor via the shared state.
+ window.announceCrucibleResults=async function(){
+  if(!isAdmin)return;
+  const ms=(typeof schedule==='function'?schedule():[]).filter(m=>m.homeScore!==null&&m.awayScore!==null);
+  if(!ms.length)return toast('ยังไม่มีผลการแข่งขันที่บันทึกไว้');
+  state.extraAnnouncements.unshift({id:'results-'+Date.now(),title:'จบการแข่งขัน! รายงานผลการแข่งขัน',body:ms.map(m=>`${getTeam(m.a).name} ${m.homeScore}-${m.awayScore} ${getTeam(m.b).name}`).join('\n'),created_at:new Date().toISOString()});
+  state.extraAnnouncements=state.extraAnnouncements.slice(0,20);
+  if(await save()){toast('ประกาศผลการแข่งขันให้ผู้ชมทุกคนแล้ว');}
+ };
+ const oldNotifications=window.currentNotifications;
+ if(typeof oldNotifications==='function')window.currentNotifications=function(){
+  const base=oldNotifications()||[];
+  return [...(state.extraAnnouncements||[]).map(n=>({id:n.id,title:n.title,body:n.body,kind:'announcement'})),...base];
+ };
+ // Add Admin result-announcement control next to the existing result controls.
+ function installAnnouncementButton(){
+  const box=$('homeMatches')?.parentElement;
+  if(box&&isAdmin&&!$('announceAllResultsBtn')){
+   const b=document.createElement('button');b.id='announceAllResultsBtn';b.className='btn primary sm';b.textContent='📣 ประกาศผลการแข่งขัน';b.onclick=()=>announceCrucibleResults();
+   box.appendChild(b);
+  }
+ }
+ const priorRender=window.render;
+ if(typeof priorRender==='function')window.render=function(){priorRender();renderAddedFeatures();installAnnouncementButton()};
+ // Realtime data should repaint all modules, not only the score list.
+ applyTheme();
+ startCloudSync();
+ setTimeout(()=>{try{renderAddedFeatures();installAnnouncementButton();trackVisitor()}catch(e){console.warn(e)}},700);
+})();
+</script>
+
+
+<script id="crucible-countdown-nextcolumn">
+(function(){
+ const $=id=>document.getElementById(id);
+ function nextKickoff(){
+  const dates=['2026-11-29','2026-12-05','2026-12-06'];
+  const now=new Date();
+  for(const d of dates){const t=new Date(d+'T18:30:00+07:00');if(t>now)return t;}
+  return null;
+ }
+ function tickCountdown(){
+  const el=$('countdown');if(!el)return;
+  const target=nextKickoff();if(!target){el.textContent='การแข่งขันตามกำหนดการครบแล้ว';return;}
+  const sec=Math.max(0,Math.floor((target.getTime()-Date.now())/1000));
+  const hh=Math.floor(sec/3600),mm=Math.floor(sec%3600/60),ss=sec%60;
+  el.textContent=`${String(hh).padStart(2,'0')}:${String(mm).padStart(2,'0')}:${String(ss).padStart(2,'0')}`;
+ }
+ tickCountdown();setInterval(tickCountdown,1000);
+ const base=window.renderStandings;
+ if(typeof base==='function')window.renderStandings=function(){
+  base();
+  const table=$('standingsTable');if(!table)return;
+  const head=table.querySelector('thead tr'),rows=table.querySelectorAll('tbody tr');if(!head)return;
+  if(!head.querySelector('[data-next-head]')){const th=document.createElement('th');th.textContent='Next';th.dataset.nextHead='1';head.appendChild(th);}
+  const today=new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Bangkok'});
+  const fixtures=(typeof schedule==='function'?schedule():[]);
+  const upcoming=fixtures.filter(m=>m.date>=today).sort((a,b)=>(a.date+a.start).localeCompare(b.date+b.start));
+  const nextDate=upcoming[0]?.date;
+  const nextMatches=nextDate?upcoming.filter(m=>m.date===nextDate):[];
+  const standings=(typeof tableRowsFor==='function'?tableRowsFor(state.fixtures):[]);
+  rows.forEach((tr,i)=>{
+   const team=standings[i]?.id;
+   const opponents=nextMatches.filter(m=>m.a===team||m.b===team);
+   const cell=document.createElement('td');
+   cell.innerHTML=opponents.map(m=>{
+    const oid=m.a===team?m.b:m.a,t=(state.teams||[]).find(x=>x.id===oid);
+    return `<img src="${esc(t?.logo||'')}" alt="${esc(t?.name||oid)}" title="${esc(t?.name||oid)}" style="width:30px;height:30px;object-fit:contain;margin:0 3px">`;
+   }).join('')||'—';
+   tr.appendChild(cell);
+  });
+ };
+ setTimeout(()=>{try{if(typeof renderStandings==='function')renderStandings()}catch(e){}},1000);
 })();
 </script>
 
