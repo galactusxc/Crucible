@@ -355,13 +355,13 @@ a:hover{color:#4e3764}
 </style></head><body>
 <header class="top"><button class="iconbtn" onclick="toggleDrawer()" aria-label="เปิดเมนู">☰</button><div class="brand brandmark"><img src="images/Logo3.png" alt="โลโก้หลักลีก"><img src="images/Logo4.png" alt="โลโก้รองลีก"><span>CRUCIBLE CUP (3RD)<small>POWERED BY WICTORz · SATIT CMU</small></span></div><button class="iconbtn notifybtn" onclick="openNotifications()" aria-label="การแจ้งเตือน">♧<span id="notifyCount" class="notifycount">0</span></button><button class="iconbtn" onclick="adminAction()" aria-label="ผู้ดูแล">⚙</button></header>
 <div class="wrap"><div class="adminbar">⚙ ADMIN MODE <span class="foot">แก้ไขข้อมูลทัวร์นาเมนต์</span><button class="btn sm" onclick="logout()">ออกจากระบบ</button></div>
-<main id="home" class="page active"><section class="hero"><div class="herohead"><div><div class="eyebrow">8 TEAMS · CRUCIBLE CUP</div><div class="hero-logos"><img src="images/Logo1.png" alt="โลโก้หลักลีก"><img src="images/Logo2.png" alt="โลโก้รองลีก"><h1>CRUCIBLE CUP (3RD)</h1></div><div class="muted">Powered by WICTORz</div></div><div class="live" id="liveFlag"><i></i>◉MATCH DAY LIVE!</div></div><div class="count" id="countdown">0 วัน 00:00:00</div><div class="muted" id="nextLabel">นับถอยหลังถึงวันแข่งขัน</div><div class="actions" style="justify-content:flex-start;margin-top:14px"><span class="pill">◷ วันอาทิตย์ที่่ 29, เสาร์ที 5 และอาทิตย์ที่ 6 · เริ่ม 18:30 น.</span><span class="pill">📍 สนามรร.สาธิต มช.</span></div></section>
+<main id="home" class="page active"><section class="hero"><div class="herohead"><div><div class="eyebrow">8 TEAMS · CRUCIBLE CUP</div><div class="hero-logos"><img src="images/Logo1.png" alt="โลโก้หลักลีก"><img src="images/Logo2.png" alt="โลโก้รองลีก"><h1>CRUCIBLE CUP (3RD)</h1></div><div class="muted">Powered by WICTORz</div></div><div class="live" id="liveFlag"><i></i>◉MATCH DAY LIVE!</div></div><div class="count" id="countdown">0 วัน 00:00:00</div><div class="muted" id="nextLabel">นับถอยหลังถึงวันแข่งขัน</div><div class="actions" style="justify-content:flex-start;margin-top:14px"><span class="pill">◷ วันแข่งขัน · เริ่ม 18:32 น.</span><a class="pill map-link" href="https://maps.app.goo.gl/1pWY6EuHEYenq5QG9" target="_blank" rel="noopener">📍 สนามรร.สาธิต มช. ↗</a></div></section>
 <div class="grid"><section class="card s8"><div class="cardhead match-section-head"><h2>▦ โปรแกรมและผลการแข่งขัน</h2><div class="match-head-actions"><img src="images/Logo1.png" alt="โลโก้ลีก"><button class="btn sm" onclick="location.reload()">↻ รีเฟรช</button><button class="btn sm" onclick="go('schedule')">ดูทั้งหมด →</button></div></div><div id="homeMatches"></div><div class="adminonly" style="margin-top:12px;border-top:1px solid #ffffff20;padding-top:12px"><label style="display:flex;gap:8px;align-items:flex-start"><input id="announceMatchResults" type="checkbox" onchange="toggleMatchAnnouncement(this.checked)"><span>ประกาศแจ้งเตือนว่าอัปเดตผลการแข่งขันและสกอร์แมตช์ 1–11 สิ้นสุดแล้ว</span></label><p class="foot">เมื่อเลือกแล้ว ผู้ใช้ทุกคนจะเห็นประกาศในกระดิ่งแจ้งเตือน และสามารถกดอ่านเพื่อลบออกจากรายการของตนเองได้</p></div></section><section class="card s4"><div class="cardhead"><h2>🏆 ตารางคะแนน</h2><button class="btn sm" onclick="go('standings')">ดู →</button></div><div id="miniStandings"></div></section><section class="card s6"><div class="cardhead"><h2>📸 Mengbo MENU</h2><span class="pill">ประกาศ / ภาพถ่าย</span></div><div id="menuAnnouncement" class="foot" style="white-space:pre-wrap"></div><div class="adminonly"><div class="field"><label>ประกาศ (แก้ไขได้)</label><textarea id="menuAnnouncementInput"></textarea></div><button class="btn primary sm" onclick="saveMenuAnnouncement()">บันทึกประกาศ</button><button class="btn sm" onclick="clearMenuAnnouncement()">ลบ</button><div class="field"><label>เลือกประกาศแจ้งเตือนภาพถ่าย (เลือกได้ครั้งละ 1 รายการ)</label><div class="photo-notice-options"><label><input type="checkbox" id="photoNoticeUploaded" onchange="setPhotoNotice('uploaded',this.checked)"> ประกาศแจ้งเตือนว่าอัปโหลดภาพถ่ายลงเพจแล้ว</label><label><input type="checkbox" id="photoNoticeNone" onchange="setPhotoNotice('none',this.checked)"> อุ๊บ! ไม่มีช่างภาพสำหรับสัปดาห์นี้ จึงไม่มีภาพถ่ายให้นาจา</label><label><input type="checkbox" id="photoNoticeSundayMonday" onchange="setPhotoNotice('sundayMonday',this.checked)"> กำลังลงภาพถ่าย... คาดว่าจะเสร็จในวันอาทิตย์หรือจันทร์นี้</label><label><input type="checkbox" id="photoNoticeMonday" onchange="setPhotoNotice('monday',this.checked)"> กำลังลงภาพถ่าย... คาดว่าจะเสร็จในวันจันทร์นี้</label><label><input type="checkbox" id="photoNoticeTuesday" onchange="setPhotoNotice('tuesday',this.checked)"> กำลังลงภาพถ่าย... คาดว่าจะเสร็จในอังคารนี้</label></div></div></div><div class="field"><label>สถานะภาพถ่าย</label><div id="photoStateText" class="pill">ไม่มีช่างภาพและภาพถ่ายจัดเตรียมไว้ในสัปดาห์นี้</div></div><p class="foot">Facebook: ติดตามข่าวสาร รูปภาพ เพจการแข่งขันที่ <a href="https://www.facebook.com/profile.php?id=100090974629841" target="_blank" rel="noopener">เพจการแข่งขัน ↗</a></p></section><section class="card s6"><div class="cardhead"><h2>🥤 สั่งเครื่องดื่มและอุปกรณ์วันแข่งขัน</h2><span class="pill">สูงสุด 8 ชนิด / ครั้ง</span></div><div class="field"><label>ชื่อผู้สั่ง</label><input id="drinkName" class="control" placeholder="ชื่อผู้สั่ง"></div><div class="field"><label>ทีมสังกัด</label><select id="drinkTeam" class="control"></select></div><div class="drinkpicker"><div class="field"><label for="drinkPicker">เลือกเมนูเครื่องดื่ม</label><select id="drinkPicker" class="control"></select></div><div class="field"><label for="drinkQty">จำนวน</label><input id="drinkQty" class="control" type="number" min="1" max="99" value="1" inputmode="numeric"></div><button class="btn primary" onclick="addDrinkItem()">＋ เพิ่มเมนู</button></div><div id="drinkOptions" class="drinkpicked" aria-live="polite"></div><div class="actions"><b id="drinkTotal">0/8 ชนิด · รวม ฿0</b><button class="btn primary" onclick="submitDrinks()">ยืนยันสั่ง</button><button class="btn" onclick="resetDrinks()">ยกเลิก</button></div></section><section class="card s6"><div class="cardhead"><h2>🏅 อันดับผู้เล่นยอดเยี่ยม</h2><span class="pill">7 รายชื่อ</span></div><div id="homeBestPlayers"></div><div class="adminonly sectiongap"><div class="field"><label>ชื่อผู้เล่น</label><input id="bestName" class="control"></div><div class="field"><label>ทีม</label><select id="bestTeam" class="control"></select></div><div class="field"><label>Rating</label><input id="bestRating" class="control" type="number" step="0.1"></div><div class="field"><label>ตำแหน่ง</label><input id="bestPosition" class="control"></div><button class="btn primary sm" onclick="saveBestPlayer()">บันทึกผู้เล่นยอดเยี่ยม</button></div></section>
 <section class="card s6"><div class="cardhead"><h2>⚽ อันดับดาวซัลโว</h2><span class="pill">7 รายชื่อ</span></div><div id="homeTopScorers"></div><div class="adminonly sectiongap"><div class="field"><label>ชื่อผู้เล่น</label><input id="manualScorerName" class="control" placeholder="ชื่อผู้เล่น"></div><div class="field"><label>จำนวนประตู</label><input id="manualScorerGoals" class="control" type="number" min="0" step="1" inputmode="numeric" placeholder="0"></div><button class="btn primary sm" onclick="saveManualScorer()">บันทึกดาวซัลโว</button><p class="foot">เพิ่มได้สูงสุด 7 รายชื่อ · ชื่อซ้ำจะอัปเดตจำนวนประตูของคนเดิม</p></div></section>
 
 <section class="card s6 tactic-card" role="button" tabindex="0" aria-label="เปิดกระดานแทคติค" onclick="openTacticBoard()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openTacticBoard()}"><div class="cardhead"><h2>📋 กระดานแทคติค</h2><span class="pill">เปิดกระดาน →</span></div><svg class="tactic-preview" viewBox="0 0 520 250" aria-hidden="true"><rect width="520" height="250" rx="12" fill="#2d8a3e"/><rect x="10" y="10" width="500" height="230" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="3"/><path d="M260 10V240" stroke="#fff" stroke-opacity=".8" stroke-width="3"/><circle cx="260" cy="125" r="40" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="3"/><rect x="10" y="65" width="70" height="120" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="3"/><rect x="440" y="65" width="70" height="120" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="3"/><circle cx="150" cy="70" r="13" fill="#e53935" stroke="#fff" stroke-width="2.5"/><circle cx="170" cy="130" r="13" fill="#e53935" stroke="#fff" stroke-width="2.5"/><circle cx="150" cy="185" r="13" fill="#e53935" stroke="#fff" stroke-width="2.5"/><path d="M340 58l24 24M364 58l-24 24M360 113l24 24M384 113l-24 24M340 168l24 24M364 168l-24 24" stroke="#fff" stroke-width="5" stroke-linecap="round"/><rect x="236" y="30" width="24" height="24" rx="3" fill="#1e66f5" stroke="#fff" stroke-width="2.5"/><rect x="270" y="196" width="24" height="24" rx="3" fill="#1e66f5" stroke="#fff" stroke-width="2.5"/><image href="images/ballja.png" x="244" y="108" width="34" height="34"/><path d="M165 128C215 120 235 118 244 123" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 9"/></svg><p class="foot">กระดานฟุตบอลจำลอง วางตำแหน่งผู้เล่น ลากเลื่อนอิสระ และขีดเขียนแผนการเล่น</p></section>
 
-<section class="card s6"><div class="cardhead"><h2>📍 นำทางไปสนาม</h2></div><p class="muted">สนาม รร.สาธิตมหาวิทยาลัยเชียงใหม่</p><a class="btn primary" href="https://maps.app.goo.gl/1pWY6EuHEYenq5QG9" target="_blank" rel="noopener">เปิด Google Maps ↗</a></section><section class="card s12"><div class="cardhead"><h2>📜 กติกาการแข่งขันและประกาศ</h2><span class="pill">OFFICIAL RULES</span></div><div id="leagueRules" class="foot" style="white-space:pre-wrap;line-height:1.8">รอแอดมินประกาศกติกาการแข่งขัน</div><div class="adminonly sectiongap"><div class="field"><label>เขียนกติกา / ประกาศการแข่งขัน</label><textarea id="leagueRulesInput" class="control" placeholder="พิมพ์กติกาและประกาศให้ผู้เข้าร่วมลีกทราบ"></textarea></div><button class="btn primary sm" onclick="saveLeagueRules()">บันทึกกติกาและประกาศ</button></div></section></div></main>
+<section class="card s6 map-location-card"><div class="cardhead"><h2>📍 นำทางไปสนาม</h2></div><p class="muted">สนาม รร.สาธิตมหาวิทยาลัยเชียงใหม่</p><a class="btn primary" href="https://maps.app.goo.gl/1pWY6EuHEYenq5QG9" target="_blank" rel="noopener">เปิด Google Maps ↗</a></section><section class="card s12"><div class="cardhead"><h2>📜 กติกาการแข่งขันและประกาศ</h2><span class="pill">OFFICIAL RULES</span></div><div id="leagueRules" class="foot" style="white-space:pre-wrap;line-height:1.8">รอแอดมินประกาศกติกาการแข่งขัน</div><div class="adminonly sectiongap"><div class="field"><label>เขียนกติกา / ประกาศการแข่งขัน</label><textarea id="leagueRulesInput" class="control" placeholder="พิมพ์กติกาและประกาศให้ผู้เข้าร่วมลีกทราบ"></textarea></div><button class="btn primary sm" onclick="saveLeagueRules()">บันทึกกติกาและประกาศ</button></div></section></div></main>
 <main id="standings" class="page"><div class="eyebrow">LEAGUE TABLE</div><h1 class="title">🏆 ตารางคะแนนแบบเรียลไทม์</h1><section class="card"><div class="tablewrap"><table id="standingsTable"></table></div><p class="foot">ผู้ชนะเลิศอันดับที่ 1 วัดจากคะแนนสูงสุด หากเท่ากัน วัดที่ GD และหากเท่ากันต้องมีการเตะจุดโทษ Best of 3/3 รางวัลจะมอบให้แก่ทีมอันดับที่ 1 และ 2 เท่านั้น</p></section></main>
 <main id="schedule" class="page"><div class="eyebrow">FIXTURES & RESULTS</div><h1 class="title">▦ โปรแกรมและผลการแข่งขัน</h1><div class="eyebrow" style="margin:0 0 8px">LIVE DATA · SUPABASE SYNC</div><p class="sub">โปรแกรมการแข่งขัน 28 แมตช์ · 29 พ.ย. (10), 5 ธ.ค. (9) และ 6 ธ.ค. (9) 2569</p><div id="scheduleList"></div></main>
 
@@ -1057,7 +1057,7 @@ if(cloud){loadCloud().finally(()=>{try{render()}catch(e){console.error('Cloud re
       ['menubox2.webp','แจ้งชำระเงิน','openMengboLink(2)'],
       ['menubox3.webp','แผนที่สนาม','openMengboLink(3)'],
       ['menubox4.webp','ข่าวสารลีก','openMengboLink(4)'],
-      ['menubox5.webp','จองสนาม','openMengboLink(5)']
+      ['menubox5.webp','จองสนาม','openMengboLink(5)'],['menubox6.webp','ONANA PLAY','openMengboLink(6)']
     ].map(([img,label,fn])=>`<button class="menu-tile" onclick="${fn}" aria-label="${label}"><img src="images/${img}" alt="${label}"><span>${label}</span></button>`).join('');
     if(status)status.insertAdjacentElement('afterend',tiles);else mengbo.appendChild(tiles);
   }
@@ -1973,6 +1973,296 @@ body[data-theme="dark"] .match-section-head{color:#28243a!important}
   });
  };
  setTimeout(()=>{try{if(typeof renderStandings==='function')renderStandings()}catch(e){}},1000);
+})();
+</script>
+
+
+<style id="crucible-user-update-2026">
+/* Matchday update: preserve existing league components, refine only requested areas */
+#home .map-location-card{display:none!important}
+#home .hero .live{display:inline-flex!important;background:#c92f43;color:#fff;animation:none}
+#home .hero .live i{animation:pulse .8s infinite}
+#home .hero .count{font-variant-numeric:tabular-nums}
+#home .hero .pill.map-link{cursor:pointer;text-decoration:none;color:inherit}
+#home .hero .pill.map-link:hover{background:#ffffff20!important}
+#home .match-meta-admin{display:none}
+body.isadmin #home .match-meta-admin{display:block}
+.matchday-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:0 0 14px}
+.matchday-meta .meta-cell{min-width:0;border:1px solid #e8e6ed;border-radius:11px;padding:10px;background:#faf9fb}
+.matchday-meta .meta-cell b{display:block;font-size:11px;margin-bottom:5px;color:#504e63}
+.matchday-meta .meta-cell .meta-value{font-size:12px;font-weight:700;overflow-wrap:anywhere}
+.matchday-meta .meta-cell input{width:100%;min-width:0;margin:5px 0}
+.matchday-meta .meta-cell .btn{margin-top:4px}
+.matchday-meta .meta-symbol{font-size:19px;vertical-align:middle;margin-right:5px}
+.matchday-admin-actions{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin:0 0 13px}
+.matchday-selector{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px;border:1px dashed #d8c5b7;border-radius:11px;background:#fffaf6;margin-bottom:13px}
+.matchday-selector select{flex:1;min-width:210px}
+.matchday-admin-actions .btn{min-height:35px}
+.matchday-meta .meta-cell .foot{font-size:10px}
+.match .versus{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px}
+.match .club{display:flex;align-items:center;gap:7px;min-width:0}
+.match .club:first-child{justify-content:flex-end;text-align:right}
+.match .club:last-child{justify-content:flex-start;text-align:left}
+.match .club .teamlink-name{display:flex;align-items:center;gap:6px;text-decoration:none}
+.match .club:first-child .teamlink-name{flex-direction:row}
+.match .club .teamlink-name img{width:36px;height:36px;object-fit:contain;background:transparent;border:0;border-radius:0;padding:0}
+.match .crest{display:none!important}
+.match .score{min-width:92px!important;font-size:15px!important;white-space:nowrap}
+.match .match-status-label.live-label,.match .match-status-label.live-label b{color:#d51f35!important}
+.match.status-live{background:linear-gradient(110deg,#fff 0%,#2C2B47 100%)!important;color:#fff!important;border-color:#2C2B47!important}
+.match.status-live .matchtop,.match.status-live .club,.match.status-live .score,.match.status-live .match-event-line{color:#fff!important}
+.match.status-live .match-event-line .assist-name{color:#eee!important}
+.match.status-live .match-status-label{color:#e51e35!important}
+.match .match-admin-actions .reset-match-btn{border-color:#e5b7ba;color:#a72b37;background:#fff7f7}
+.feature-card.settings-in-drawer{display:block!important;margin:12px 0 0;box-shadow:none}.drawer #drawerSettingsSlot .feature-card{display:block!important}
+#cruciblePersonalFeatures>.feature-card:nth-child(2),
+#cruciblePersonalFeatures>.feature-card:nth-child(3),
+#cruciblePersonalFeatures>.feature-card:nth-child(4),
+#cruciblePersonalFeatures>.feature-card:nth-child(5){display:none!important}
+#cruciblePersonalFeatures{display:block}
+.theme-toggle{gap:14px}
+.toggle-switch{position:relative;display:inline-flex;align-items:center;width:52px;height:30px;border:0;border-radius:20px;padding:3px;background:#c9c8d2;cursor:pointer;flex:none;transition:background .2s}
+.toggle-switch:after{content:"";width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 4px #0002;transition:transform .2s}
+.toggle-switch[aria-checked="true"]{background:#373653}
+.toggle-switch[aria-checked="true"]:after{transform:translateX(22px)}
+body[data-theme="dark"] .toggle-switch[aria-checked="true"]{background:#b9784d}
+#mengboTiles{grid-template-columns:repeat(3,minmax(0,1fr))}
+#mengboTiles .menu-tile{min-width:0}
+#mengboTiles .menu-tile img{width:100%;height:auto;aspect-ratio:1.5;object-fit:cover}
+.visitor-summary{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.visitor-summary>div{border:1px solid #e8e6ed;border-radius:12px;padding:14px;background:#faf9fb}
+.visitor-summary strong{display:block;font:900 30px Inter;color:#9a6745}
+.drawer .drawer-section-title{font-size:11px;color:#89869a;font-weight:800;letter-spacing:.08em;margin:18px 10px 5px}
+.drawer .navitem{cursor:pointer}
+.onana-modal{text-align:center}
+.onana-modal .qr-pair img{width:min(100%,210px)}
+@media(max-width:640px){
+ .matchday-meta{grid-template-columns:1fr}
+ .matchday-meta .meta-cell{padding:9px}
+ .match .club{font-size:10px!important;gap:4px}
+ .match .club .teamlink-name img{width:27px;height:27px}
+ .match .score{min-width:72px!important;font-size:12px!important}
+ .matchday-selector select{min-width:100%}
+ .visitor-summary strong{font-size:25px}
+}
+</style>
+<script id="crucible-requested-functions-2026">
+(function(){
+ 'use strict';
+ const $=id=>document.getElementById(id);
+ const DAYS=[
+  {date:'2026-11-29',label:'แมตช์เดย์ 1 · อาทิตย์ที่ 29 พ.ย. · เริ่ม 18:32'},
+  {date:'2026-12-05',label:'แมตช์เดย์ 2 · เสาร์ที่ 5 ธ.ค. · เริ่ม 18:32'},
+  {date:'2026-12-06',label:'แมตช์เดย์ 3 · อาทิตย์ที่ 6 ธ.ค. · เริ่ม 18:32'}
+ ];
+ const MAP='https://maps.app.goo.gl/1pWY6EuHEYenq5QG9';
+ const TEAM_SHORT={c1:'KAI KFC',c2:'แจกแต้ม',c3:'STP FC',c4:'AMSxHumanFC',c5:'อุเทน',c6:'F.O.P.',c7:'เสี่ยพลสั่งลุย',c8:'ราชันขุนขาว'};
+ const safe=v=>typeof esc==='function'?esc(String(v??'')):String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ function ensureMeta(){
+  state.matchdayMeta=state.matchdayMeta||{};
+  state.matchdayMeta.referee=state.matchdayMeta.referee??'ณัฐพล';
+  state.matchdayMeta.venue=state.matchdayMeta.venue??'สนามสาธิต มช.';
+  state.selectedMatchday=DAYS.some(d=>d.date===state.selectedMatchday)?state.selectedMatchday:'2026-11-29';
+  state.preferences=state.preferences||{};
+  state.preferences.theme=state.preferences.theme==='dark'?'dark':'normal';
+  state.preferences.notificationEnabled=state.preferences.notificationEnabled!==false;
+ }
+ ensureMeta();
+ function currentDay(){return DAYS.find(d=>d.date===state.selectedMatchday)||DAYS[0]}
+ function dateLabel(date){return ({'2026-11-29':'วันอาทิตย์ที่ 29 พฤศจิกายน 2569','2026-12-05':'วันเสาร์ที่ 5 ธันวาคม 2569','2026-12-06':'วันอาทิตย์ที่ 6 ธันวาคม 2569'})[date]||date}
+ function localTarget(){
+  const d=currentDay().date;
+  return new Date(d+'T18:32:00+07:00');
+ }
+ function updateCountdown(){
+  const el=$('countdown');if(!el)return;
+  const target=localTarget(),remaining=target.getTime()-Date.now();
+  if(remaining<=0){el.textContent='00:00:00';const label=$('nextLabel');if(label)label.textContent='ถึงเวลาเริ่มแข่งขันแล้ว · '+currentDay().label;return}
+  const total=Math.floor(remaining/1000),hh=Math.floor(total/3600),mm=Math.floor(total%3600/60),ss=total%60;
+  el.textContent=[hh,mm,ss].map(v=>String(v).padStart(2,'0')).join(':');
+  const label=$('nextLabel');if(label)label.textContent='นับถอยหลังสู่ '+currentDay().label;
+ }
+ function persist(){
+  try{localStorage.setItem('crucible3-state',JSON.stringify(state))}catch(e){}
+  if(typeof save==='function')return save();
+ }
+ function metaPanel(){
+  const m=state.matchdayMeta;
+  return `<div class="matchday-meta">
+   <div class="meta-cell"><b><span class="meta-symbol">▦</span>วันที่แข่งขัน</b>${isAdmin?`<input class="control" id="matchdayDateEdit" type="date" value="${safe(currentDay().date)}"><button class="btn sm primary" onclick="saveMatchdayDate()">บันทึกถาวร</button>`:`<div class="meta-value">${safe(dateLabel(currentDay().date))}</div>`}</div>
+   <div class="meta-cell"><b><span class="meta-symbol">sports</span>ผู้ตัดสิน</b>${isAdmin?`<input class="control" id="matchdayRefereeEdit" value="${safe(m.referee)}" placeholder="ชื่อกรรมการ"><button class="btn sm primary" onclick="saveMatchdayMeta('referee')">บันทึกถาวร</button>`:`<div class="meta-value"> ${safe(m.referee||'รอประกาศ')}</div>`}</div>
+   <div class="meta-cell"><b><span class="meta-symbol">stadium</span>สนาม</b>${isAdmin?`<input class="control" id="matchdayVenueEdit" value="${safe(m.venue)}" placeholder="ชื่อสนาม"><button class="btn sm primary" onclick="saveMatchdayMeta('venue')">บันทึกถาวร</button>`:`<div class="meta-value">${safe(m.venue||'สนามสาธิต มช.')}</div>`}</div>
+  </div>
+  ${isAdmin?`<div class="matchday-selector"><b>⏭ นำโปรแกรมถัดไปมาแสดง</b><select id="nextMatchdaySelect" class="control">${DAYS.map(d=>`<option value="${d.date}" ${d.date===state.selectedMatchday?'selected':''}>${safe(d.label)}</option>`).join('')}</select><button class="btn primary sm" onclick="confirmNextMatchday()">เลือกโปรแกรมนี้</button></div>`:''}`;
+ }
+ window.saveMatchdayMeta=function(key){
+  if(!isAdmin)return;
+  const el=$(key==='referee'?'matchdayRefereeEdit':'matchdayVenueEdit');
+  if(!el)return;
+  state.matchdayMeta[key]=el.value.trim()||(key==='referee'?'รอประกาศ':'สนามสาธิต มช.');
+  persist();toast('บันทึกข้อมูล'+(key==='referee'?'ผู้ตัดสิน':'สนาม')+'ถาวรแล้ว');
+ };
+ window.saveMatchdayDate=function(){
+  if(!isAdmin)return;
+  const value=$('matchdayDateEdit')?.value;
+  if(!DAYS.some(d=>d.date===value))return toast('วันที่นี้ไม่อยู่ในโปรแกรมการแข่งขัน');
+  state.selectedMatchday=value;persist();updateCountdown();toast('บันทึกวันแข่งขันแล้ว');
+ };
+ window.confirmNextMatchday=function(){
+  if(!isAdmin)return;
+  const value=$('nextMatchdaySelect')?.value,d=DAYS.find(x=>x.date===value);
+  if(!d)return;
+  openModal(`<h2>⚠️ ยืนยันการเปลี่ยนโปรแกรม</h2><p>สำคัญ: ระบบจะเปลี่ยนโปรแกรมที่แสดงในหน้าแรกและตัวนับเวลาถอยหลังไปยัง</p><p><b>${safe(d.label)}</b></p><p class="foot">โปรแกรมเดิมและผลการแข่งขันจะยังคงอยู่ ไม่ถูกลบ</p><div class="actions"><button class="btn primary" onclick="applyNextMatchday('${value}')">ยืนยันเปลี่ยนโปรแกรม</button><button class="btn" onclick="closeModal()">ยกเลิก</button></div>`);
+ };
+ window.applyNextMatchday=function(value){
+  if(!isAdmin||!DAYS.some(d=>d.date===value))return;
+  state.selectedMatchday=value;closeModal();persist();updateCountdown();toast('เปลี่ยนโปรแกรมถัดไปเรียบร้อยแล้ว');
+ };
+ function getLogo(id){const t=getTeam(id);return t.logo||''}
+ function teamInline(id,side){
+  const t=getTeam(id),name=TEAM_SHORT[id]||t.name;
+  return `<div class="club"><span class="teamlink-name" onclick="'${safe(id)}')">${side==='home'?safe(name):`<img src="${safe(getLogo(id))}" alt="${safe(t.name)}">`}</span>${side==='home'?`<img src="${safe(getLogo(id))}" alt="${safe(t.name)}">`:''}${side==='away'?`<span class="teamlink-name" onclick="'${safe(id)}')">${safe(name)}</span>`:''}</div>`;
+ }
+ function updatedMatchHTML(m){
+  const status=state.matchStatuses?.[m.i]||'Upcoming',live=status==='Live',finished=status==='Finished'||status==='Full Time',done=m.homeScore!==null&&m.awayScore!==null;
+  const label=live?'◉ Live!':finished?'Full Time':'Upcoming';
+  const mid=String(m.start||'');
+  return `<article class="match ${live?'status-live':''}" data-match-index="${m.i}">
+   <div class="matchtop"><span>คู่ที่ ${m.dayNo||m.i+1}</span><span class="match-status-area">${isAdmin?`<select class="match-status-select ${live?'live-select':''}" onchange="setMatchStatus(${m.i},this.value)"><option value="Upcoming" ${status==='Upcoming'?'selected':''}>Upcoming</option><option value="Live" ${live?'selected':''}>◉ Live!</option><option value="Finished" ${finished?'selected':''}>Full Time</option></select>`:`<b class="match-status-label ${live?'live-label':''}">${live?'<i class="live-dot"></i>':''}${label}</b>`}</span></div>
+   <div class="versus">${teamInline(m.a,'home')}<div class="score">${done?`${m.homeScore} : ${m.awayScore}`:mid}</div>${teamInline(m.b,'away')}</div>
+   ${typeof renderMatchEvents==='function'?renderMatchEvents(m.i):''}
+   ${isAdmin?`<div class="actions match-admin-actions"><button class="btn sm" onclick="openMatchDetail(${m.i})">＋ ผู้ทำประตู / เหตุการณ์</button><div class="score-edit-pair"><label>${safe(getTeam(m.a).name)}<input class="control" type="number" min="0" max="99" value="${state.scoreDrafts?.[m.i]?.homeScore??m.homeScore??''}" oninput="setScore(${m.i},'homeScore',this.value)"></label><b>:</b><label>${safe(getTeam(m.b).name)}<input class="control" type="number" min="0" max="99" value="${state.scoreDrafts?.[m.i]?.awayScore??m.awayScore??''}" oninput="setScore(${m.i},'awayScore',this.value)"></label></div><button class="btn primary sm" onclick="confirmScore(${m.i})">บันทึกผลการแข่งขัน</button><button class="btn sm reset-match-btn" onclick="resetOneMatch(${m.i})">↺ ล้างคืนค่า</button></div>`:''}
+  </article>`;
+ }
+ window.resetOneMatch=async function(i){
+  if(!isAdmin)return;
+  if(!confirm('ยืนยันล้างคืนค่าข้อมูลแมตช์นี้? จะล้างสกอร์ ผู้ทำประตู เหตุการณ์ และสถานะ Live'))return;
+  const m=state.fixtures[i];if(!m)return;
+  m.homeScore=null;m.awayScore=null;m.confirmed=false;
+  ['scoreDrafts','matchEvents','matchStatuses','liveMatches','_previousMatchEvents'].forEach(k=>{if(state[k])delete state[k][i]});
+  try{localStorage.setItem('crucible3-state',JSON.stringify(state));await save();toast('ล้างคืนค่าแมตช์นี้แล้ว')}catch(e){toast('ล้างข้อมูลไม่สำเร็จ: '+(e.message||''))}
+ };
+ function selectedFixtures(){return schedule().filter(m=>m.date===state.selectedMatchday)}
+ function renderSelectedSchedule(){
+  ensureMeta();
+  const list=selectedFixtures();
+  const title=`ตารางการแข่งขัน · ${dateLabel(state.selectedMatchday)} · ${list.length} แมตช์`;
+  const group=`<section class="card sectiongap"><div class="cardhead"><h2>${safe(title)}</h2><span class="pill">${list.length} แมตช์</span></div>${list.length?list.map(updatedMatchHTML).join(''):'<div class="empty">ไม่พบโปรแกรมในวันแข่งขันนี้</div>'}</section>`;
+  if($('scheduleList'))$('scheduleList').innerHTML=group;
+  if($('homeMatches'))$('homeMatches').innerHTML=metaPanel()+`<div class="foot" style="margin:0 0 8px;font-weight:700">โปรแกรมประจำวันที่เลือก · ${safe(dateLabel(state.selectedMatchday))}</div>`+(list.length?list.map(updatedMatchHTML).join(''):'<div class="empty">ไม่พบโปรแกรมในวันแข่งขันนี้</div>')+`<button class="btn sm" onclick="go('schedule')">ดูโปรแกรมทั้งหมด →</button>`;
+ }
+ const oldRenderSchedule=window.renderSchedule;
+ window.renderSchedule=renderSelectedSchedule;
+ if(typeof renderSchedule==='function')renderSchedule=renderSelectedSchedule;
+ // Add menu tiles for match requests and ONANA PLAY, while keeping the map tile's map link inside the request window.
+ const oldOpenMengbo=window.openMengboLink;
+ window.openMengboLink=function(n){
+  if(n===3){openMatchRequestModal();return}
+  if(n===6){openOnanaModal();return}
+  return oldOpenMengbo?.(n);
+ };
+ window.openMatchRequestModal=function(){
+  const teamOpts=(state.teams||[]).map(t=>`<option value="${safe(t.id)}">${safe(t.name)}</option>`).join('');
+  openModal(`<div class="cardhead"><h2>🎵 ขอเลื่อน / ขอเพลงประจำแมตช์</h2><button class="btn sm" onclick="closeModal()">ปิด ×</button></div><div class="field"><label>ทีม</label><select id="matchRequestTeam" class="control">${teamOpts}</select></div><div class="field"><label>ข้อความถึงแอดมิน / เพลงที่ต้องการ</label><textarea id="matchRequestText" class="control" rows="4" placeholder="ระบุเหตุผลที่ขอเลื่อน หรือชื่อเพลงประจำแมตช์"></textarea></div><div class="actions"><button class="btn primary" onclick="sendMatchRequest()">ส่งข้อความถึง Admin</button><a class="btn" href="${MAP}" target="_blank" rel="noopener">📍 แผนที่สนาม</a></div>`);
+ };
+ window.openOnanaModal=function(){
+  openModal(`<div class="onana-modal"><h2>⚽ ONANA PLAY · เข้ากลุ่มเตะบอลวันปกติ</h2><p>ติดตามข่าวสารการเตะบอล ณ สนามสาธิต มช. ทุกวันพุธ ศุกร์ เสาร์ และอาทิตย์</p><div class="qr-pair"><div><img src="images/qrcodeonana.webp" alt="QR Facebook group"><p><a href="https://www.facebook.com/groups/satitcmu/" target="_blank" rel="noopener">Facebook Group ↗</a></p></div><div><img src="images/qrcodeonanaline.webp" alt="QR LINE"><p><a href="https://line.me/ti/p/YH_uV3xRRK" target="_blank" rel="noopener">LINE Group ↗</a></p></div></div><button class="btn" onclick="closeModal()">ปิดหน้าต่างนี้</button></div>`);
+ };
+ function installTiles(){
+  const tiles=$('mengboTiles');if(!tiles)return;
+  const entries=[['menubox1.webp','Facebook','openMengboLink(1)'],['menubox2.webp','แจ้งชำระเงิน','openMengboLink(2)'],['menubox3.webp','แผนที่สนาม','openMengboLink(3)'],['menubox4.webp','ข่าวสารลีก','openMengboLink(4)'],['menubox5.webp','จองสนาม','openMengboLink(5)'],['menubox6.webp','ONANA PLAY','openMengboLink(6)']];
+  tiles.innerHTML=entries.map(([img,label,fn])=>`<button class="menu-tile" onclick="${fn}" aria-label="${label}"><img src="images/${img}" alt="${label}"><span>${label}</span></button>`).join('');
+ }
+ // Keep the location card available from the hamburger menu, not on the home dashboard.
+ function installDrawerItems(){
+  const nav=$('drawerNav');if(!nav)return;
+  if(!$('drawerHomeLink')){const b=document.createElement('button');b.id='drawerHomeLink';b.className='navitem';b.innerHTML='⌂　หน้าแรก';b.onclick=()=>{toggleDrawer();go('home')};nav.prepend(b)}
+  if(!$('drawerMapLink')){const b=document.createElement('button');b.id='drawerMapLink';b.className='navitem';b.innerHTML='📍　แผนที่สนาม · สนามสาธิต มช.';b.onclick=()=>window.open(MAP,'_blank','noopener');nav.appendChild(b)}
+  if(!$('drawerSettingsSlot')){const slot=document.createElement('div');slot.id='drawerSettingsSlot';slot.innerHTML='<div class="drawer-section-title">การตั้งค่าการใช้งาน</div>';nav.appendChild(slot)}
+  const settings=$('cruciblePersonalFeatures')?.querySelector('.feature-card:nth-child(3)');
+  if(settings&&settings.parentElement!==$('drawerSettingsSlot')){$('drawerSettingsSlot').appendChild(settings);settings.classList.add('settings-in-drawer')}
+  if(settings&&!settings.querySelector('.toggle-switch')){
+   const rows=settings.querySelectorAll('.theme-toggle');
+   if(rows[0]){
+    const btn=document.createElement('button');btn.className='toggle-switch';btn.type='button';btn.id='themeOnOff';btn.setAttribute('role','switch');btn.setAttribute('aria-label','ธีมมืด');btn.onclick=()=>window.setCrucibleDarkMode(!(state.preferences.theme==='dark'));rows[0].appendChild(btn);
+    rows[0].querySelector('.btn')?.remove();
+    const desc=rows[0].querySelector('.foot');if(desc)desc.textContent='ปกติ ↔ มืด';
+   }
+   if(rows[1]){
+    const old=$('notifyEnabledToggle');const btn=document.createElement('button');btn.className='toggle-switch';btn.type='button';btn.id='notifyOnOff';btn.setAttribute('role','switch');btn.setAttribute('aria-label','การแจ้งเตือน');btn.onclick=()=>window.toggleCrucibleNotifications(!(state.preferences.notificationEnabled));rows[1].appendChild(btn);old?.remove();
+   }
+  }
+  syncToggles();
+ }
+ function syncToggles(){
+  const th=$('themeOnOff'),nt=$('notifyOnOff');
+  if(th){const on=state.preferences.theme==='dark';th.setAttribute('aria-checked',String(on));th.title=on?'ปิดโหมดมืด':'เปิดโหมดมืด'}
+  if(nt){const on=state.preferences.notificationEnabled!==false;nt.setAttribute('aria-checked',String(on));nt.title=on?'ปิดการแจ้งเตือนและเสียง':'เปิดการแจ้งเตือน'}
+ }
+ window.setCrucibleDarkMode=function(on){
+  state.preferences.theme=on?'dark':'normal';
+  document.body.dataset.theme=on?'dark':'normal';
+  persist();syncToggles();toast(on?'เปิดธีมมืด':'กลับสู่ธีมปกติ');
+ };
+ // Replace old three-mode cycling with the requested binary switch.
+ window.cycleCrucibleTheme=function(){window.setCrucibleDarkMode(state.preferences.theme!=='dark')};
+ const oldNotify=window.toggleCrucibleNotifications;
+ window.toggleCrucibleNotifications=function(on){
+  state.preferences.notificationEnabled=!!on;
+  persist();syncToggles();toast(on?'เปิดการแจ้งเตือนและเสียง':'ปิดการแจ้งเตือนและเสียง');
+ };
+ // The previous homepage location panel is removed from the dashboard; its map link remains in the drawer.
+ function installVisitorCard(){
+  const home=$('home');if(!home||$('visitorStatsCard'))return;
+  const card=document.createElement('section');card.id='visitorStatsCard';card.className='card s12 sectiongap';
+  card.innerHTML='<div class="cardhead"><h2>👥 สถิติผู้เข้าชม</h2><span class="pill">นับวันละ 08:00–07:59 น.</span></div><div class="visitor-summary"><div><span class="foot">ผู้ชมวันนี้</span><strong id="dailyVisitorCount">—</strong></div><div><span class="foot">รวมผู้ชมสัปดาห์นี้</span><strong id="weeklyVisitorCount">—</strong></div></div><p class="foot">นับอุปกรณ์ที่ไม่ซ้ำในช่วงเวลาประเทศไทย โดยอาศัยรหัสอุปกรณ์แบบไม่ระบุตัวตน</p>';
+  const grid=home.querySelector('.grid');if(grid)grid.appendChild(card);else home.appendChild(card);
+ }
+ async function refreshVisitorStats(){
+  if(!cloud?.rpc)return;
+  try{
+   const {data,error}=await cloud.rpc('track_crucible_daily_visitor',{p_device_id:getDeviceId()});
+   if(error)throw error;
+   if($('dailyVisitorCount'))$('dailyVisitorCount').textContent=String(data??'—');
+  }catch(e){console.warn('Daily visitor RPC unavailable',e)}
+  try{
+   const {data,error}=await cloud.rpc('get_crucible_visitor_stats');
+   if(error)throw error;
+   const weekly=typeof data==='number'?data:(data?.weekly??data?.weekly_count??data?.week_total);
+   if($('weeklyVisitorCount'))$('weeklyVisitorCount').textContent=weekly==null?'—':String(weekly);
+   const daily=typeof data==='object'?(data?.daily??data?.daily_count):null;
+   if(daily!=null&&$('dailyVisitorCount'))$('dailyVisitorCount').textContent=String(daily);
+  }catch(e){if($('weeklyVisitorCount'))$('weeklyVisitorCount').textContent='ตั้งค่า SQL เพิ่มเติม';console.warn('Weekly visitor RPC unavailable',e)}
+ }
+ function getDeviceId(){
+  let id=localStorage.getItem('crucible-device-id');
+  if(!id){id=crypto?.randomUUID?crypto.randomUUID():'device-'+Date.now()+'-'+Math.random().toString(36).slice(2);localStorage.setItem('crucible-device-id',id)}
+  return id;
+ }
+ const baseRender=window.render;
+ if(typeof baseRender==='function'){
+  window.render=function(){
+   baseRender();
+   try{ensureMeta();renderSelectedSchedule();installTiles();installDrawerItems();installVisitorCard();updateCountdown();syncToggles()}catch(e){console.warn('Crucible requested UI render',e)}
+  };
+ }
+ // If base render is a lexical binding rather than window property, wrap that too.
+ try{
+  const prior=render;
+  render=function(){prior();try{ensureMeta();renderSelectedSchedule();installTiles();installDrawerItems();installVisitorCard();updateCountdown();syncToggles()}catch(e){console.warn(e)}};
+ }catch(e){}
+ function init(){
+  ensureMeta();installTiles();installDrawerItems();installVisitorCard();renderSelectedSchedule();updateCountdown();syncToggles();
+  refreshVisitorStats();
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>{setTimeout(init,250);setTimeout(init,950)});else{setTimeout(init,250);setTimeout(init,950)}
+ setInterval(updateCountdown,1000);
+ // Ensure admin metadata panel and selected matchday remain in sync after realtime state updates.
+ if(typeof cloud!=='undefined'&&cloud?.channel){
+  try{cloud.channel('crucible-matchday-meta').on('postgres_changes',{event:'*',schema:'public',table:'league_state',filter:'id=eq.1'},payload=>{
+   if(payload?.new?.data){const data=payload.new.data;state.matchdayMeta=data.matchdayMeta||state.matchdayMeta;state.selectedMatchday=data.selectedMatchday||state.selectedMatchday;ensureMeta();renderSelectedSchedule();updateCountdown()}
+  }).subscribe()}catch(e){console.warn(e)}
+ }
 })();
 </script>
 
