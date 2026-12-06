@@ -426,22 +426,22 @@ const FIXTURE_ROWS=[
 ['c4','c8','20:39','20:59','2026-12-05',''],
 ['c2','c7','21:00','21:20','2026-12-05',''],
 ['c5','c7','21:21','21:41','2026-12-05',''],
+['c4','c3','18:33','18:53','2026-12-06',''],
 ['c6','c5','18:54','19:14','2026-12-06',''],
 ['c2','c1','19:15','19:35','2026-12-06',''],
 ['c6','c8','19:36','19:56','2026-12-06',''],
 ['c2','c5','19:57','20:17','2026-12-06',''],
-['c4','c3','20:18','20:38','2026-12-06',''],
-['c1','c5','20:39','20:59','2026-12-06',''],
+['c3','c7','20:18','20:38','2026-12-06',''],
+['c8','c7','20:39','20:59','2026-12-06',''],
 ['c4','c7','21:00','21:20','2026-12-06',''],
-['c3','c7','21:21','21:41','2026-12-06',''],
-['c8','c7','21:42','22:02','2026-12-06','']
+['c1','c5','21:21','21:41','2026-12-06','']
 ];
 const pages=[['home','Home.png','หน้าแรก'],['standings','table.png','ตารางคะแนน'],['schedule','Pro.png','โปรแกรมการแข่งขัน'],['points','toppl.png','แมงโบ้งมันก้าย : TOP Players'],['teams','team.png','ทีม/สโมสรที่เข้าร่วม'],['honors','flag.png','เกียรติยศทีม'],['jersey','moner.png','สั่งทำเสื้อกับ MONER'],['fees','debt.png','ค่าสนาม'],['contact','pay.png','ติดต่อและชำระเงิน'],['inbox','ib.png','ข้อความเข้าส่วนตัว Admin']];
 let state;try{state=JSON.parse(localStorage.getItem('crucible3-state')||'{}')}catch{state={}};let user=null,isAdmin=false,cart={},scores=state.scores||{},drinkCart={};
 function seedState(){
  const oldTeams=Array.isArray(state.teams)?state.teams:[];
  state.teams=originalTeams.map(([id,name,logo])=>{const old=oldTeams.find(t=>t.id===id)||{};return {...old,id,name,logo,desc:old.desc||''}});
- const needsFixtureV9=!state.fixtureOrderCustom&&(!Array.isArray(state.fixtures)||state.fixtures.length!==FIXTURE_ROWS.length||Number(state.fixtureVersion||0)<9||state.fixtures.some((m,i)=>m.a!==FIXTURE_ROWS[i]?.[0]||m.b!==FIXTURE_ROWS[i]?.[1]||m.start!==FIXTURE_ROWS[i]?.[2]||m.end!==FIXTURE_ROWS[i]?.[3]||m.date!==FIXTURE_ROWS[i]?.[4]));
+ const needsFixtureV9=(!state.fixtureOrderCustom||Number(state.fixtureVersion||0)<10)&&(!Array.isArray(state.fixtures)||state.fixtures.length!==FIXTURE_ROWS.length||Number(state.fixtureVersion||0)<10||state.fixtures.some((m,i)=>m.a!==FIXTURE_ROWS[i]?.[0]||m.b!==FIXTURE_ROWS[i]?.[1]||m.start!==FIXTURE_ROWS[i]?.[2]||m.end!==FIXTURE_ROWS[i]?.[3]||m.date!==FIXTURE_ROWS[i]?.[4]));
  if(needsFixtureV9){
    const oldFixtures=Array.isArray(state.fixtures)?state.fixtures:[];
    const oldKey=(m)=>[m.date,m.a,m.b].join('|');
@@ -453,7 +453,7 @@ function seedState(){
    }
    const next=makeFixtures(), remapped={scoreDrafts:{},matchEvents:{},matchTitles:{},liveMatches:{},matchStatuses:{},previousMatchEvents:{}};
    next.forEach((m,i)=>{const oi=oldIndexByKey.get(oldKey(m));if(oi===undefined)return;const prior=oldFixtures[oi]||{};next[i]={...m,...prior,a:m.a,b:m.b,start:m.start,end:m.end,date:m.date};for(const [from,to] of [['scoreDrafts','scoreDrafts'],['matchEvents','matchEvents'],['matchTitles','matchTitles'],['liveMatches','liveMatches'],['matchStatuses','matchStatuses'],['previousMatchEvents','previousMatchEvents']])if(Object.prototype.hasOwnProperty.call(oldMaps[from],oi))remapped[to][i]=oldMaps[from][oi];});
-   state.fixtures=next;state.scoreDrafts=remapped.scoreDrafts;state.matchEvents=remapped.matchEvents;state.matchTitles=remapped.matchTitles;state.liveMatches=remapped.liveMatches;state.matchStatuses=remapped.matchStatuses;state._previousMatchEvents=remapped.previousMatchEvents;state.fixtureVersion=9;
+   state.fixtures=next;state.scoreDrafts=remapped.scoreDrafts;state.matchEvents=remapped.matchEvents;state.matchTitles=remapped.matchTitles;state.liveMatches=remapped.liveMatches;state.matchStatuses=remapped.matchStatuses;state._previousMatchEvents=remapped.previousMatchEvents;state.fixtureVersion=10;
    try{localStorage.setItem('crucible3-state',JSON.stringify(state))}catch(e){console.warn('Fixture migration local save failed',e)}
  }
  state.scoreDrafts=state.scoreDrafts||{};state.matchEvents=state.matchEvents||{};state.matchTitles=state.matchTitles||{};state.liveMatches=state.liveMatches||{};
@@ -2064,7 +2064,7 @@ body[data-theme="dark"] .toggle-switch[aria-checked="true"]{background:#b9784d}
   state.matchdayMeta=state.matchdayMeta||{};
   if(!state.matchdayMeta.referee||state.matchdayMeta.referee==='ณัฐพล')state.matchdayMeta.referee='Nattapat Sangratsamee';
   state.matchdayMeta.venue=state.matchdayMeta.venue??'สนามสาธิต มช.';
-  state.selectedMatchday=DAYS.some(d=>d.date===state.selectedMatchday)?state.selectedMatchday:'2026-11-29';
+  state.selectedMatchday=DAYS.some(d=>d.date===state.selectedMatchday)?state.selectedMatchday:'2026-12-06';
   state.preferences=state.preferences||{};
   state.preferences.theme=state.preferences.theme==='dark'?'dark':'normal';
   state.preferences.notificationEnabled=state.preferences.notificationEnabled!==false;
@@ -2846,7 +2846,7 @@ body[data-theme="dark"] #crucibleFlickerLayer{mix-blend-mode:screen;opacity:.38}
 })();
 </script>
 
-</body></html>
+
 
 
 <style id="crucible-requested-precision-fixes">
@@ -2906,3 +2906,264 @@ body[data-theme="dark"] .bottom{background:#202136!important}
 body[data-theme="dark"] footer.foot{background:#202136!important;color:#d0ccda!important}
 body[data-theme="dark"] a{color:#d8b8ec}
 </style>
+
+<style id="crucible-final-user-fixes">
+/* Home matchday selector: show all fixtures for a day and browse three matchdays directly. */
+.home-matchday-nav{display:flex!important;flex-wrap:wrap;align-items:center;justify-content:center;gap:7px;margin:0 0 12px}
+.home-matchday-nav .day-current{order:-1;flex:1 0 100%;text-align:center;font-weight:800;padding:7px 8px;border:1px solid #e8e6ed;border-radius:10px;background:#faf9fc}
+.home-matchday-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:0 0 12px}
+.home-matchday-tabs .btn{min-width:0;white-space:normal;line-height:1.35;padding:8px 5px;font-size:11px}
+.home-matchday-tabs .btn.active{background:#373653!important;color:#fff!important;border-color:#373653!important;font-weight:800}
+.matchday-all-list .match{margin:9px 0}
+#homeMatches .matchday-meta{margin-top:8px}
+#homeMatches .match-admin-order{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-top:9px}
+#homeMatches .match-admin-order .time-edit{display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:11px}
+#homeMatches .match-admin-order input[type=time]{width:118px;min-width:0}
+#homeMatches .matchday-selector{margin-top:10px}
+@media(max-width:540px){
+ .home-matchday-tabs{gap:5px}
+ .home-matchday-tabs .btn{font-size:10px;padding:7px 3px}
+ #homeMatches .match-admin-order .time-edit{width:100%}
+ #homeMatches .match-admin-order input[type=time]{width:calc(50% - 28px);flex:1}
+}
+
+/* Compact strategy panel without changing any strategy presets or values. */
+#strategyPanel{width:min(100%,760px)!important;max-width:760px!important;margin:14px auto 0!important;padding:14px!important}
+#strategyPanel .tactic-preset-grid.compact{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+#strategyPanel .tactic-preset{min-width:0;overflow-wrap:anywhere}
+@media(min-width:900px){#strategyPanel{padding:16px!important}}
+@media(max-width:540px){#strategyPanel{padding:11px!important}#strategyPanel .tactic-preset-grid.compact{grid-template-columns:1fr!important}}
+
+#home .card:has(#homeTopScorers)>.adminonly{display:none!important}
+/* The requested single daily unique-device counter remains; weekly aggregate card is removed. */
+#visitorStatsCard .visitor-summary{display:block!important}
+#visitorStatsCard .visitor-summary>div{display:grid;gap:3px}
+#visitorStatsCard .visitor-summary strong{font:900 32px Inter,sans-serif;color:#b9784d}
+#visitorStatsCard .weeklyVisitorRow,#visitorStatsCard #weeklyVisitorCount{display:none!important}
+
+/* Remove the retired TOP Players page from all public navigation. */
+#points,.tab[onclick*="points"],.navitem[onclick*="points"],[data-page="points"]{display:none!important}
+
+/* Dark mode: consistent deep violet / blue surfaces throughout the app. */
+body[data-theme="dark"]{
+ --bg:#111426;--panel:#1c2038;--panel2:#202641;--line:#343d60;
+ --text:#f2f3ff;--muted:#b7bfdc;background:radial-gradient(ellipse at 80% -15%,#343a70 0,transparent 42%),#111426!important;color:#f2f3ff!important
+}
+body[data-theme="dark"] .top,body[data-theme="dark"] .bottom{background:#171b32!important;border-color:#343b60!important}
+body[data-theme="dark"] .card,body[data-theme="dark"] .teamcard,body[data-theme="dark"] .feature-card,
+body[data-theme="dark"] .matchday-meta .meta-cell,body[data-theme="dark"] .visitor-summary>div,
+body[data-theme="dark"] .team-style-box,body[data-theme="dark"] .kit-card,body[data-theme="dark"] .tagchip,
+body[data-theme="dark"] .drinkpickrow,body[data-theme="dark"] .team-access-note{
+ background:#1c2340!important;color:#f2f3ff!important;border-color:#354166!important
+}
+body[data-theme="dark"] .card h2,body[data-theme="dark"] .feature-card h2,body[data-theme="dark"] .teamcard b,
+body[data-theme="dark"] .matchday-meta .meta-cell>b,body[data-theme="dark"] .matchday-meta .meta-value,
+body[data-theme="dark"] .match .club,body[data-theme="dark"] .match .score,body[data-theme="dark"] .match .match-event-line,
+body[data-theme="dark"] .rankrow,body[data-theme="dark"] .navitem{color:#f2f3ff!important}
+body[data-theme="dark"] .card .muted,body[data-theme="dark"] .card .foot,body[data-theme="dark"] .feature-card .foot,
+body[data-theme="dark"] .matchtop,body[data-theme="dark"] .matchday-meta .meta-cell .foot{color:#b7bfdc!important}
+body[data-theme="dark"] .btn,body[data-theme="dark"] .iconbtn{background:#283252!important;color:#f2f3ff!important;border-color:#46527b!important}
+body[data-theme="dark"] .btn.primary{background:#7866c8!important;color:#fff!important;border-color:#8b7bdd!important}
+body[data-theme="dark"] .match{background:#202844!important;color:#f2f3ff!important;border-color:#3b496e!important}
+body[data-theme="dark"] .match .match-tools .btn,body[data-theme="dark"] .match .actions .btn{background:#293454!important;color:#f2f3ff!important;border-color:#46527b!important}
+body[data-theme="dark"] .match-section-head{background:linear-gradient(100deg,#554c91,#344f86)!important;color:#fff!important}
+body[data-theme="dark"] .home-matchday-tabs .btn.active{background:#7866c8!important;border-color:#8b7bdd!important}
+body[data-theme="dark"] .home-matchday-nav .day-current{background:#1c2340!important;border-color:#354166!important;color:#f2f3ff!important}
+body[data-theme="dark"] .field input,body[data-theme="dark"] .field select,body[data-theme="dark"] .field textarea,
+body[data-theme="dark"] input.control,body[data-theme="dark"] select.control,body[data-theme="dark"] textarea.control,
+body[data-theme="dark"] .drinkqty,body[data-theme="dark"] .event-row select,body[data-theme="dark"] .event-row input,
+body[data-theme="dark"] .admin-event-row select,body[data-theme="dark"] .admin-event-row input,
+body[data-theme="dark"] .lineup-table input,body[data-theme="dark"] .lineup-table select,body[data-theme="dark"] .status-select{
+ background:#151b30!important;color:#f2f3ff!important;border-color:#46527b!important
+}
+body[data-theme="dark"] .drawer,body[data-theme="dark"] .modal,body[data-theme="dark"] .matchdetail,
+body[data-theme="dark"] .tacticwin,body[data-theme="dark"] #teamPortal{background:#1b2039!important;color:#f2f3ff!important;border-color:#354166!important}
+body[data-theme="dark"] .drawer-section-title{color:#aeb8df!important}
+body[data-theme="dark"] .tablewrap{background:#1c2340!important;border-color:#354166!important}
+body[data-theme="dark"] table,body[data-theme="dark"] td{color:#f2f3ff!important}
+body[data-theme="dark"] th{background:#283252!important;color:#d8def5!important}
+body[data-theme="dark"] .admin-event-panel{background:#1c2340!important;border-color:#46527b!important}
+body[data-theme="dark"] footer.foot{background:#171b32!important;color:#c8cce2!important}
+</style>
+
+
+<script id="crucible-final-user-fixes">
+(function(){
+ 'use strict';
+ const $=id=>document.getElementById(id);
+ const escx=v=>typeof esc==='function'?esc(String(v??'')):String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const DAYS=[
+  {date:'2026-11-29',short:'แมตช์เดย์ 1',label:'แมตช์เดย์ 1 · อาทิตย์ที่ 29 พ.ย.'},
+  {date:'2026-12-05',short:'แมตช์เดย์ 2',label:'แมตช์เดย์ 2 · เสาร์ที่ 5 ธ.ค.'},
+  {date:'2026-12-06',short:'แมตช์เดย์ 3',label:'แมตช์เดย์ 3 · อาทิตย์ที่ 6 ธ.ค.'}
+ ];
+ function selectedDay(){return DAYS.find(d=>d.date===state.selectedMatchday)||DAYS[2]}
+ function renderDayTabs(){
+  const day=selectedDay();
+  document.querySelectorAll('.home-matchday-nav').forEach(nav=>{
+   const i=DAYS.findIndex(d=>d.date===day.date);
+   nav.innerHTML=`<div class="home-matchday-tabs">${DAYS.map(d=>`<button type="button" class="btn sm ${d.date===day.date?'active':''}" onclick="selectCrucibleMatchday('${d.date}')">${d.short}</button>`).join('')}</div><div class="day-current">${escx(day.label)} · เริ่ม 18:32<br><span class="muted" style="font-size:10px;font-weight:500">โปรแกรมทั้งหมด ${(typeof schedule==='function'?schedule():[]).filter(m=>m.date===day.date).length} คู่</span></div>`;
+  });
+  const host=$('homeMatches');
+  if(host){
+   const label=host.querySelector('.matchday-selected-label');
+   if(label)label.textContent=`โปรแกรมประจำวันที่เลือก · ${day.label}`;
+  }
+ }
+ window.selectCrucibleMatchday=function(date){
+  if(!DAYS.some(d=>d.date===date))return;
+  state.selectedMatchday=date;
+  try{localStorage.setItem('crucible3-state',JSON.stringify(state))}catch(e){}
+  if(typeof save==='function')save();
+  if(typeof window.renderSchedule==='function')window.renderSchedule();
+  if(typeof render==='function')render();
+  setTimeout(()=>{renderDayTabs();renderDailyVisitorCard();renderAutomaticScorers()},0);
+ };
+ function applyMatchdayUI(){
+  try{
+   if(typeof window.renderSchedule==='function')window.renderSchedule();
+   renderDayTabs();
+  }catch(e){console.warn('Matchday display:',e)}
+ }
+ // The final matchday renderer already prints every fixture and admin editing controls.
+ // This wrapper only replaces its one-match navigation with three direct matchday tabs.
+ const oldRenderSchedule=window.renderSchedule;
+ if(typeof oldRenderSchedule==='function'){
+  window.renderSchedule=function(){oldRenderSchedule();renderDayTabs()};
+ }
+ // Render automatic top ten scorers directly from saved match events.
+ function renderAutomaticScorers(){
+  const host=$('homeTopScorers');if(!host)return;
+  const rows=new Map();
+  const fixtures=typeof schedule==='function'?schedule():[];
+  const meta=typeof EVENT_META!=='undefined'?EVENT_META:{goal:{isGoal:true},penalty:{isGoal:true},free_kick:{isGoal:true}};
+  Object.entries(state.matchEvents||{}).forEach(([index,events])=>{
+   const m=fixtures[Number(index)];if(!m)return;
+   (events||[]).forEach(e=>{
+    if(!e||e.type==='own_goal'||!String(e.name||'').trim()||(meta[e.type]||{}).isGoal!==true)return;
+    const name=String(e.name).trim();
+    const key=name.normalize('NFKC').replace(/\s+/g,'').replace(/[.·]/g,'').toLowerCase();
+    if(!key)return;
+    const goals=e.type==='goal'?Math.max(1,Math.min(6,Number(e.count)||1)):1;
+    const old=rows.get(key)||{name,goals:0};
+    old.goals+=goals;rows.set(key,old);
+   });
+  });
+  const top=[...rows.values()].sort((a,b)=>b.goals-a.goals||a.name.localeCompare(b.name,'th')).slice(0,10);
+  host.innerHTML=top.length?top.map((p,i)=>`<div class="rankrow"><span class="ranknum">${i+1}</span><span>${escx(p.name)}</span><strong>${p.goals} ประตู</strong></div>`).join(''):'<div class="empty">รอข้อมูลผู้ทำประตูจากเหตุการณ์การแข่งขัน</div>';
+  const pill=host.closest('.card')?.querySelector('.cardhead .pill');if(pill)pill.textContent='10 รายชื่อ · อัตโนมัติ';
+ }
+ // Daily-only visitor card; preserve the unique-device RPC and Thailand day window.
+ function renderDailyVisitorCard(){
+  const home=$('home');if(!home)return;
+  const grid=home.querySelector('.grid');if(!grid)return;
+  [...home.querySelectorAll('.card')].filter(c=>c.id==='visitorStatsCard'||/สถิติผู้เข้าชม/.test(c.querySelector('.cardhead h2')?.textContent||'')).forEach(c=>c.remove());
+  let card=$('visitorStatsCard');
+  if(!card){card=document.createElement('section');card.id='visitorStatsCard';card.className='card s12 sectiongap';grid.appendChild(card)}
+  card.innerHTML=`<div class="cardhead"><h2>👥 สถิติผู้ชมวันนี้</h2><span class="pill">08:00–07:59 น.</span></div><div class="visitor-summary"><div><span class="foot">ผู้ชมวันนี้</span><strong id="dailyVisitorCount">—</strong></div></div><p class="foot">นับผู้เข้าชมไม่ซ้ำตามอุปกรณ์ในรอบวันของประเทศไทย</p>`;
+ }
+ async function refreshDailyVisitors(){
+  if(typeof cloud==='undefined'||!cloud?.rpc)return;
+  try{
+   let id=localStorage.getItem('crucible-device-id');
+   if(!id){id=window.crypto?.randomUUID?.()||('device-'+Date.now()+'-'+Math.random().toString(36).slice(2));localStorage.setItem('crucible-device-id',id)}
+   const {data,error}=await cloud.rpc('track_crucible_daily_visitor',{p_device_id:id});
+   if(error)throw error;
+   if($('dailyVisitorCount'))$('dailyVisitorCount').textContent=String(data??'—');
+  }catch(e){console.warn('Daily visitor counter unavailable',e)}
+ }
+ // Drawer organization: settings, map and Admin inbox are grouped together.
+ function organizeDrawer(){
+  const nav=$('drawerNav');if(!nav)return;
+  let slot=$('drawerSettingsSlot');
+  if(!slot){slot=document.createElement('div');slot.id='drawerSettingsSlot';slot.innerHTML='<div class="drawer-section-title">การตั้งค่าการใช้งาน</div>';nav.appendChild(slot)}
+  const settings=$('cruciblePersonalFeatures')?.querySelector('.settings-in-drawer')||$('cruciblePersonalFeatures')?.querySelector('.feature-card:nth-child(3)');
+  if(settings&&settings.parentElement!==slot){slot.appendChild(settings);settings.classList.add('settings-in-drawer')}
+  let map=$('drawerMapLink');
+  if(!map){map=document.createElement('button');map.id='drawerMapLink';map.className='navitem';map.textContent='📍 แผนที่สนาม · สนามสาธิต มช.';map.onclick=()=>window.open('https://maps.app.goo.gl/1pWY6EuHEYenq5QG9','_blank','noopener')}
+  if(map.parentElement!==slot)slot.appendChild(map);
+  let inbox=[...nav.querySelectorAll('.navitem')].find(b=>/inbox|ข้อความเข้าส่วนตัว/i.test((b.textContent||'')+' '+(b.getAttribute('onclick')||'')));
+  if(!inbox){
+   inbox=document.createElement('button');inbox.className='navitem';inbox.id='drawerInboxLink';inbox.textContent='📩 ข้อความเข้าส่วนตัว Admin';inbox.onclick=()=>{toggleDrawer();go('inbox')};
+  }
+  if(inbox.parentElement!==slot)slot.appendChild(inbox);
+  // Remove the old TOP Players entry and page from the menu without touching stored data.
+  nav.querySelectorAll('.navitem').forEach(b=>{if(/TOP Players|แมงโบ้งมันก้าย/i.test(b.textContent||''))b.remove()});
+  document.querySelectorAll('.bottom .tab').forEach(b=>{if(/toppl|points|TOP Players/i.test((b.textContent||'')+' '+(b.getAttribute('onclick')||'')))b.remove()});
+  if($('points'))$('points').classList.remove('active');
+ }
+ // Mengbo MENU tile 2: payment details go to the existing league_inbox submission flow.
+ window.openMengboLink=function(n){
+  if(Number(n)===2){
+   openModal(`<div class="cardhead"><h2>▦ แจ้งชำระเงิน · Mengbo MENU</h2><button class="btn sm" onclick="closeModal()">ปิด ×</button></div>
+    <div class="poster-frame" style="background:#fff;padding:12px"><img src="images/qrcodepay.webp" alt="QR สำหรับชำระเงิน" style="max-width:280px;max-height:280px"></div>
+    <p class="foot" style="margin:10px 0">กรุณาสแกน QR เพื่อชำระเงิน จากนั้นกรอกชื่อบัญชี ธนาคาร ช่วงเวลาโอนโดยประมาณ และรหัสบัญชี 4 ตัวท้าย เพื่อยืนยันการชำระเงินให้แอดมินทราบ</p>
+    <div class="field"><label>ชื่อบัญชี</label><input id="mengboPayName" class="control" placeholder="ชื่อบัญชีที่ใช้โอน"></div>
+    <div class="field"><label>ธนาคาร</label><input id="mengboPayBank" class="control" placeholder="ชื่อธนาคาร"></div>
+    <div class="field"><label>ช่วงเวลาโอนโดยประมาณ</label><input id="mengboPayTime" class="control" placeholder="เช่น 18:30–19:00 น."></div>
+    <div class="field"><label>รหัสบัญชี 4 ตัวท้าย</label><input id="mengboPayLast4" class="control" inputmode="numeric" maxlength="4" placeholder="4 ตัวท้าย"></div>
+    <div class="actions"><button class="btn primary" onclick="submitMengboPayment()">ส่งข้อมูลให้แอดมิน</button><button class="btn" onclick="closeModal()">ปิดหน้าต่าง</button></div>`);
+   return;
+  }
+  if(Number(n)===3&&typeof openMatchRequestModal==='function'){openMatchRequestModal();return}
+  if(Number(n)===6&&typeof openOnanaModal==='function'){openOnanaModal();return}
+  // Preserve the original actions for all other Mengbo tiles.
+  const fb='https://www.facebook.com/profile.php?id=100090974629841',map='https://maps.app.goo.gl/1pWY6EuHEYenq5QG9';
+  if(Number(n)===1||Number(n)===4){window.open(fb,'_blank','noopener');return}
+  if(Number(n)===3){window.open(map,'_blank','noopener');return}
+  if(Number(n)===5&&typeof openBookingModal==='function'){openBookingModal();return}
+ };
+ window.submitMengboPayment=async function(){
+  const name=$('mengboPayName')?.value.trim(),bank=$('mengboPayBank')?.value.trim(),time=$('mengboPayTime')?.value.trim(),last4=$('mengboPayLast4')?.value.trim();
+  if(!name||!bank||!time||!/^\d{4}$/.test(last4||''))return toast('กรอกข้อมูลให้ครบ และรหัสบัญชีต้องมี 4 ตัว');
+  const body=`แจ้งยืนยันการชำระเงิน · Mengbo MENU\nชื่อบัญชี: ${name}\nธนาคาร: ${bank}\nช่วงเวลาโอนโดยประมาณ: ${time}\nรหัสบัญชี 4 ตัวท้าย: ${last4}`;
+  const ok=await submitMessage('แจ้งชำระเงิน · Mengbo MENU',name,body);
+  if(ok)closeModal();
+ };
+ // Ensure the announcement title uses the exact wording requested.
+ try{
+  const oldCurrent=window.currentNotifications||currentNotifications;
+  if(typeof oldCurrent==='function'){
+   const wrapped=function(){
+    const list=oldCurrent()||[];
+    const filtered=list.map(n=>{
+     const title=String(n.title||'');
+     if(/ผลการแข่งขัน|match.?result|score/i.test(title))return {...n,title:'อัปเดตผลการแข่งขันและสกอร์แมตช์ 1–11 สิ้นสุดแล้ว'};
+     return n;
+    });
+    if(state.matchResultsAnnounced&&!filtered.some(n=>/อัปเดตผลการแข่งขันและสกอร์แมตช์ 1–11 สิ้นสุดแล้ว/.test(n.title||''))){
+     filtered.unshift({id:'match-results-announced',title:'อัปเดตผลการแข่งขันและสกอร์แมตช์ 1–11 สิ้นสุดแล้ว',body:'แอดมินอัปเดตผลการแข่งขันและสกอร์เรียบร้อยแล้ว',kind:'announcement'});
+    }
+    return filtered;
+   };
+   window.currentNotifications=wrapped;
+   try{currentNotifications=wrapped}catch(e){}
+  }
+ }catch(e){console.warn('Notification title patch:',e)}
+ // Render wrapper keeps the matchday tabs, live scorer table and visitor counter current after Supabase updates.
+ const priorRender=window.render|| (typeof render==='function'?render:null);
+ if(typeof priorRender==='function'){
+  const wrappedRender=function(){
+   priorRender();
+   try{renderDayTabs();renderAutomaticScorers();renderDailyVisitorCard();organizeDrawer()}catch(e){console.warn('Final render patch:',e)}
+  };
+  window.render=wrappedRender;
+  try{render=wrappedRender}catch(e){}
+ }
+ function init(){
+  try{
+   applyMatchdayUI();renderAutomaticScorers();renderDailyVisitorCard();organizeDrawer();
+   if(typeof applyTheme==='function')applyTheme();
+   if(typeof trackVisitor==='function')trackVisitor();
+   refreshDailyVisitors();
+  }catch(e){console.warn('Final UI init:',e)}
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(init,250),{once:true});
+ else setTimeout(init,250);
+ // Re-apply after any delayed legacy UI installer has run.
+ setTimeout(()=>{try{applyMatchdayUI();renderAutomaticScorers();renderDailyVisitorCard();organizeDrawer();refreshDailyVisitors()}catch(e){}},1300);
+})();
+</script>
+
+</body>
+</html>
