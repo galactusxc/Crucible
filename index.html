@@ -3254,5 +3254,197 @@ body[data-theme="dark"] #drawerSettingsSlot .theme-toggle .foot{color:#b7bfdc!im
 })();
 </script>
 
+
+
+<!-- CRUCIBLE CUP · final targeted update: Mengbo, live border, visitors and WICTORz live monitor -->
+<style id="crucible-final-requested-update">
+/* Mengbo MENU: keep only the two requested actions */
+#mengboTiles{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+#mengboTiles .menu-tile{min-width:0}
+/* Make every visible Live! indicator blink, including text-only status labels */
+.live-label,.match-status-label.live-label,.match-status-select.live-select,.live-match,
+.match-status-area [data-live="true"],.wictorz-live-word{animation:crucibleLiveBlink 1s ease-in-out infinite}
+@keyframes crucibleLiveBlink{0%,100%{opacity:1;text-shadow:0 0 0 transparent}50%{opacity:.38;text-shadow:0 0 9px currentColor}}
+.live-label:has(.live-dot) .live-dot,.live-dot{animation:liveblink .8s infinite}
+/* Animated multicolour border around the match programme card */
+@property --crucible-border-angle{syntax:"<angle>";inherits:false;initial-value:0turn}
+.crucible-glowing-box{position:relative;isolation:isolate;border-radius:20px!important;z-index:0}
+.crucible-glowing-box:before,.crucible-glowing-box:after{content:"";position:absolute;inset:-2px;border-radius:inherit;padding:3px;background:conic-gradient(from var(--crucible-border-angle),transparent 0%,transparent 58%,#ff2bd6 70%,#00eaff 82%,#b5ff45 91%,#fff 96%,transparent 100%);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:crucibleBorderSpin 4s linear infinite;pointer-events:none;z-index:-1}
+.crucible-glowing-box:after{filter:blur(13px);opacity:.58;inset:-4px;z-index:-2}
+@keyframes crucibleBorderSpin{to{--crucible-border-angle:1turn}}
+.crucible-glowing-box>*{position:relative;z-index:1}
+/* Visitor totals: daily and cumulative week-to-date */
+#visitorStatsCard .visitor-summary{display:grid!important;grid-template-columns:1fr 1fr!important;gap:9px!important}
+#visitorStatsCard .visitor-summary>div{display:grid!important;gap:4px!important;align-content:center;min-height:76px}
+#visitorStatsCard .visitor-summary strong{font:900 29px Inter,sans-serif!important;color:#b9784d!important}
+#visitorStatsCard .weeklyVisitorRow,#visitorStatsCard #weeklyVisitorCount{display:block!important}
+#visitorStatsCard .visitor-summary .foot{font-size:10px}
+/* Compact final WICTORz live monitor */
+#wictorzLiveMonitor{width:min(100%,760px)!important;max-width:760px!important;margin:14px auto 0!important;overflow:hidden;position:relative;background:linear-gradient(135deg,#f7fff0,#e8f8ee 52%,#d7f4e6)!important;color:#123a28!important;border:1px solid #a9dfbe!important;border-radius:18px!important;padding:13px!important;box-shadow:0 10px 28px #14532d18}
+#wictorzLiveMonitor .wl-head{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}
+#wictorzLiveMonitor .wl-brand{font:900 12px Inter,sans-serif;letter-spacing:.04em}
+#wictorzLiveMonitor .wl-live{display:inline-flex;align-items:center;gap:6px;border:1px solid #16a34a55;background:#dcfce7;border-radius:30px;padding:5px 9px;font-size:10px;font-weight:900;color:#166534}
+#wictorzLiveMonitor .wl-dot{width:7px;height:7px;border-radius:50%;background:#16a34a;box-shadow:0 0 0 4px #16a34a20;animation:crucibleLiveBlink 1s infinite}
+#wictorzLiveMonitor .wl-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:8px;margin-top:10px}
+#wictorzLiveMonitor .wl-metric{background:#ffffffb8;border:1px solid #b8dfc8;border-radius:12px;padding:9px;min-width:0}
+#wictorzLiveMonitor .wl-metric small{display:block;font-size:9px;color:#527260;font-weight:700}
+#wictorzLiveMonitor .wl-metric b{display:block;font:900 22px Inter,sans-serif;line-height:1.25;color:#174b32}
+#wictorzLiveMonitor .wl-aqi b{font-size:34px}
+#wictorzLiveMonitor .wl-status{font-size:11px;font-weight:800;margin-top:3px}
+#wictorzLiveMonitor .wl-foot{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:9px;font-size:9px;color:#527260}
+#wictorzLiveMonitor .wl-advice{font-size:10px;line-height:1.55;margin-top:8px;padding:8px 10px;border-radius:10px;background:#ffffffa8;border:1px solid #b8dfc8}
+#wictorzLiveMonitor .wl-db{font-size:9px;color:#527260;font-weight:700}
+#wictorzLiveMonitor .wl-refresh{border:1px solid #8fc6a4;background:#ffffffb8;color:#175236;border-radius:9px;padding:5px 8px;font-size:10px;font-weight:800}
+body[data-theme="dark"] #wictorzLiveMonitor{background:linear-gradient(135deg,#1d2c2b,#1c3040 55%,#202b45)!important;color:#effcf5!important;border-color:#3c7864!important}
+body[data-theme="dark"] #wictorzLiveMonitor .wl-metric,body[data-theme="dark"] #wictorzLiveMonitor .wl-advice{background:#263c3a!important;border-color:#42685d!important}
+body[data-theme="dark"] #wictorzLiveMonitor .wl-metric b{color:#effcf5!important}
+body[data-theme="dark"] #wictorzLiveMonitor .wl-metric small,body[data-theme="dark"] #wictorzLiveMonitor .wl-foot,body[data-theme="dark"] #wictorzLiveMonitor .wl-db{color:#b9d8ca!important}
+body[data-theme="dark"] #wictorzLiveMonitor .wl-live{background:#183d31;color:#9cf0c3;border-color:#3d8e6a}
+body[data-theme="dark"] #wictorzLiveMonitor .wl-refresh{background:#263c3a;color:#effcf5;border-color:#42685d}
+@media(max-width:480px){#wictorzLiveMonitor .wl-grid{grid-template-columns:1fr 1fr}#wictorzLiveMonitor .wl-aqi{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){.crucible-glowing-box:before,.crucible-glowing-box:after,.live-label,.match-status-select.live-select,.live-match,.wictorz-live-word,#wictorzLiveMonitor .wl-dot{animation:none!important}}
+</style>
+<script id="crucible-final-requested-update-js">
+(function(){
+ 'use strict';
+ const $=id=>document.getElementById(id);
+ const FB='https://www.facebook.com/profile.php?id=100090974629841';
+
+ // 1) Mengbo MENU: only Facebook/photos and payment remain. Keep existing payment workflow intact.
+ function trimMengboMenu(){
+  let tiles=$('mengboTiles');
+  if(!tiles){
+   const card=$('home')?.querySelector('.card:has(#menuAnnouncement)');
+   if(card){tiles=document.createElement('div');tiles.id='mengboTiles';tiles.className='menu-tiles';const anchor=$('photoStateText')?.parentElement;if(anchor)anchor.insertAdjacentElement('afterend',tiles);else card.appendChild(tiles)}
+  }
+  if(!tiles)return;
+  const expected=[['menubox1.webp','เพจFBและภาพถ่าย','openMengboLink(1)'],['menubox2.webp','แจ้งชำระเงิน','openMengboLink(2)']];
+  const html=expected.map(([img,label,fn])=>`<button class="menu-tile" type="button" onclick="${fn}" aria-label="${label}"><img src="images/${img}" alt="${label}"><span>${label}</span></button>`).join('');
+  if(tiles.innerHTML!==html)tiles.innerHTML=html;
+ }
+ const priorMengbo=window.openMengboLink;
+ window.openMengboLink=function(n){
+  n=Number(n);
+  if(n===1){window.open(FB,'_blank','noopener');return}
+  if(n===2){if(typeof priorMengbo==='function')return priorMengbo(2);return}
+  return;
+ };
+
+ // 2) Make the programme card itself carry the animated border; no fixture markup is replaced.
+ function decorateScheduleCard(){
+  const host=$('homeMatches');if(!host)return;
+  const card=host.closest('.card');if(card)card.classList.add('crucible-glowing-box');
+ }
+
+ // 3) One visitor card only, with today's unique devices and week-to-date cumulative unique devices.
+ function deviceId(){
+  let id='';try{id=localStorage.getItem('crucible-device-id')||''}catch(e){}
+  if(!id){id=window.crypto?.randomUUID?.()||('device-'+Date.now()+'-'+Math.random().toString(36).slice(2));try{localStorage.setItem('crucible-device-id',id)}catch(e){}}
+  return id;
+ }
+ function ensureVisitorCard(){
+  const home=$('home');if(!home)return;
+  const grid=home.querySelector('.grid')||home;
+  const matches=[...home.querySelectorAll('.card')].filter(c=>c.id==='visitorStatsCard'||/สถิติผู้ชม|สถิติผู้เข้าชม/.test(c.querySelector('.cardhead h2')?.textContent||''));
+  let card=matches.shift()||$('visitorStatsCard');
+  matches.forEach(c=>c.remove());
+  if(!card){card=document.createElement('section');card.id='visitorStatsCard';card.className='card s12 sectiongap'}
+  card.id='visitorStatsCard';card.classList.add('s12');
+  if(!card.querySelector('#dailyVisitorCount')||!card.querySelector('#weeklyVisitorCount'))card.innerHTML='<div class="cardhead"><h2>👥 สถิติผู้ชมวันนี้</h2><span class="pill">08:00–07:59 น. · เวลาไทย</span></div><div class="visitor-summary"><div><span class="foot">ผู้ชมวันนี้</span><strong id="dailyVisitorCount">—</strong></div><div><span class="foot">ผู้ชมสะสมสัปดาห์นี้</span><strong id="weeklyVisitorCount">—</strong></div></div><p class="foot">นับอุปกรณ์ไม่ซ้ำ · รอบวันประเทศไทย · ยอดสัปดาห์สะสมตั้งแต่วันจันทร์</p>';
+  if(card.parentElement!==grid)grid.appendChild(card);
+ }
+ function parseWeekly(data){
+  if(typeof data==='number'||typeof data==='string')return data;
+  if(!data)return null;
+  if(Array.isArray(data))data=data[0]||{};
+  return data.weekly_total??data.weekly_unique??data.weekly_count??data.week_total??data.weekly??data.total_week??null;
+ }
+ async function refreshVisitors(){
+  if(typeof cloud==='undefined'||!cloud?.rpc)return;
+  try{
+   const {data,error}=await cloud.rpc('track_crucible_daily_visitor',{p_device_id:deviceId()});
+   if(error)throw error;
+   if($('dailyVisitorCount'))$('dailyVisitorCount').textContent=String(data??'—');
+  }catch(e){console.warn('Daily visitor stats unavailable',e)}
+  try{
+   const {data,error}=await cloud.rpc('get_crucible_visitor_stats');
+   if(error)throw error;
+   const weekly=parseWeekly(data);
+   if($('weeklyVisitorCount'))$('weeklyVisitorCount').textContent=weekly==null?'—':String(weekly);
+   if(data&&typeof data==='object'){
+    const row=Array.isArray(data)?data[0]:data;
+    const daily=row?.daily_total??row?.daily_unique??row?.daily_count??row?.daily;
+    if(daily!=null&&$('dailyVisitorCount'))$('dailyVisitorCount').textContent=String(daily);
+   }
+  }catch(e){if($('weeklyVisitorCount'))$('weeklyVisitorCount').textContent='—';console.warn('Weekly visitor RPC unavailable; verify get_crucible_visitor_stats()',e)}
+ }
+
+ // 4) Compact Wictorz Live monitor: use the uploaded Open-Meteo AQI design and expose Supabase realtime status.
+ const LAT=18.7961,LON=98.9537;
+ const AQI_URL=`https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${LAT}&longitude=${LON}&current=us_aqi,pm2_5,pm10&timezone=Asia%2FBangkok`;
+ const levels=[
+  {max:50,th:'คุณภาพอากาศดีมาก',advice:'เหมาะสำหรับกิจกรรมกลางแจ้งและการออกกำลังกาย',bg:'#16a34a'},
+  {max:100,th:'คุณภาพอากาศปานกลาง',advice:'ผู้ที่ไวต่อมลพิษควรสังเกตอาการผิดปกติ',bg:'#ca8a04'},
+  {max:150,th:'เริ่มมีผลกระทบต่อกลุ่มเสี่ยง',advice:'เด็ก ผู้สูงอายุ และกลุ่มเสี่ยงควรลดกิจกรรมกลางแจ้ง',bg:'#ea580c'},
+  {max:200,th:'มีผลกระทบต่อสุขภาพ',advice:'ควรลดกิจกรรมกลางแจ้งและสวมหน้ากากป้องกันฝุ่น',bg:'#dc2626'},
+  {max:300,th:'มีผลกระทบต่อสุขภาพมาก',advice:'หลีกเลี่ยงกิจกรรมกลางแจ้งและติดตามคำแนะนำสุขภาพ',bg:'#7e22ce'},
+  {max:Infinity,th:'อันตรายร้ายแรง',advice:'หลีกเลี่ยงการออกนอกอาคารโดยไม่จำเป็น',bg:'#881337'}
+ ];
+ function ensureLiveCard(){
+  const home=$('home');if(!home)return;
+  const grid=home.querySelector('.grid')||home;
+  let card=$('wictorzLiveMonitor');
+  if(!card){card=document.createElement('section');card.id='wictorzLiveMonitor';card.className='card s12 sectiongap';grid.appendChild(card)}
+  if(card.parentElement!==grid)grid.appendChild(card);
+  if(!card.querySelector('#wlAqi'))card.innerHTML=`<div class="wl-head"><div><div class="wl-brand">WICTORZ LIVE! · AQI⁺ MONITOR</div><div class="wl-db" id="wlDbStatus">DATABASE · กำลังเชื่อมต่อ Supabase Realtime</div></div><div style="display:flex;align-items:center;gap:7px"><span class="wl-live"><i class="wl-dot"></i><span class="wictorz-live-word">◉ Live!</span></span><button class="wl-refresh" type="button" id="wlRefresh">↻ รีเฟรช</button></div></div><div class="wl-grid"><div class="wl-metric wl-aqi"><small>US AQI⁺ · สุเทพ เชียงใหม่</small><b id="wlAqi">--</b><div class="wl-status" id="wlAqiStatus">กำลังโหลดข้อมูล</div></div><div class="wl-metric"><small>PM2.5</small><b id="wlPm25">--</b><small>µg/m³</small></div><div class="wl-metric"><small>PM10</small><b id="wlPm10">--</b><small>µg/m³</small></div></div><div class="wl-advice" id="wlAdvice">กำลังเชื่อมต่อเครือข่ายข้อมูลคุณภาพอากาศ...</div><div class="wl-foot"><span>📍 ต.สุเทพ อ.เมือง จ.เชียงใหม่ · 18.7961°N, 98.9537°E</span><span>อัปเดต <b id="wlUpdated">--:--:--</b></span></div>`;
+  $('wlRefresh')?.addEventListener('click',()=>fetchAQI(true));
+ }
+ async function fetchAQI(manual){
+  try{
+   const response=await fetch(AQI_URL,{cache:'no-store'});if(!response.ok)throw new Error('HTTP '+response.status);
+   const data=await response.json(),c=data.current;if(!c||typeof c.us_aqi!=='number')throw new Error('AQI missing');
+   const aqi=Math.round(c.us_aqi),level=levels.find(x=>aqi<=x.max)||levels[levels.length-1];
+   if($('wlAqi'))$('wlAqi').textContent=aqi;
+   if($('wlAqiStatus')){$('wlAqiStatus').textContent=level.th;$('wlAqiStatus').style.color=level.bg}
+   if($('wlPm25'))$('wlPm25').textContent=Number(c.pm2_5).toFixed(1);
+   if($('wlPm10'))$('wlPm10').textContent=Number(c.pm10).toFixed(1);
+   if($('wlAdvice'))$('wlAdvice').textContent='คำแนะนำ: '+level.advice;
+   if($('wlUpdated'))$('wlUpdated').textContent=new Date().toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit',second:'2-digit'})+' น.';
+   if(manual&&typeof toast==='function')toast('อัปเดตคุณภาพอากาศล่าสุดแล้ว');
+  }catch(e){console.warn('Wictorz AQI fetch failed',e);if($('wlAqiStatus'))$('wlAqiStatus').textContent='ไม่สามารถเชื่อมต่อ API ได้';if($('wlAdvice'))$('wlAdvice').textContent='ยังดึงข้อมูล AQI ไม่สำเร็จ กรุณากดรีเฟรชอีกครั้ง'}
+ }
+ let monitorChannel=null;
+ function connectRealtime(){
+  if(typeof cloud==='undefined'||!cloud?.channel){if($('wlDbStatus'))$('wlDbStatus').textContent='DATABASE · ยังไม่ได้ตั้งค่า Supabase';return}
+  try{
+   monitorChannel=cloud.channel('crucible-live-monitor-status').on('postgres_changes',{event:'UPDATE',schema:'public',table:'league_state',filter:'id=eq.1'},()=>{
+    if($('wlDbStatus'))$('wlDbStatus').textContent='DATABASE · รับข้อมูล Realtime ล่าสุด '+new Date().toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+   }).subscribe(status=>{
+    const el=$('wlDbStatus');if(!el)return;
+    if(status==='SUBSCRIBED')el.textContent='DATABASE · เชื่อมต่อ Supabase Realtime แล้ว';
+    else if(status==='CHANNEL_ERROR'||status==='TIMED_OUT')el.textContent='DATABASE · การเชื่อมต่อขัดข้อง';
+    else if(status==='CLOSED')el.textContent='DATABASE · ปิดการเชื่อมต่อ';
+    else el.textContent='DATABASE · '+status;
+   });
+  }catch(e){console.warn('Realtime monitor channel failed',e);if($('wlDbStatus'))$('wlDbStatus').textContent='DATABASE · เชื่อมต่อ Realtime ไม่สำเร็จ'}
+ }
+
+ function installAll(){
+  try{trimMengboMenu();decorateScheduleCard();ensureVisitorCard();ensureLiveCard();syncPrefs();}catch(e){console.warn('Final requested UI update',e)}
+ }
+ function syncPrefs(){
+  const th=$('themeOnOff'),nt=$('notifyOnOff');
+  if(th){const on=document.body.dataset.theme==='dark';th.setAttribute('aria-checked',String(on));th.title=on?'เปลี่ยนเป็นธีมปกติ':'เปลี่ยนเป็นธีมมืด'}
+  if(nt){const on=state.preferences?.notificationEnabled!==false;nt.setAttribute('aria-checked',String(on));nt.title=on?'ปิดการแจ้งเตือน':'เปิดการแจ้งเตือน'}
+ }
+ const prevRender=window.render;
+ if(typeof prevRender==='function')window.render=function(){prevRender();setTimeout(installAll,0)};
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(installAll,400),{once:true});else setTimeout(installAll,400);
+ setTimeout(installAll,1500);
+ setTimeout(()=>{refreshVisitors();fetchAQI(false);connectRealtime()},900);
+ setInterval(()=>{refreshVisitors();fetchAQI(false)},60000);
+})();
+</script>
+
 </body>
 </html>
