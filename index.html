@@ -1867,8 +1867,8 @@ body[data-theme="dark"] .match-section-head{color:#28243a!important}
    <section class="feature-card"><div class="cardhead"><h2>⭐ My Team · ทีมโปรด/ทีมของฉัน</h2><span class="pill">เลือกได้ 1 ทีม</span></div><div class="field"><label>เลือกทีมที่ลงแข่งขันในซีซั่นนี้</label><select id="favoriteTeamSelect" class="control"><option value="">เลือกทีม</option>${teamOptions()}</select></div><div id="myTeamMatches">${teamScheduleHtml()}</div></section>
    <section class="feature-card"><div class="cardhead"><h2>👥 สถิติผู้ชมวันนี้</h2><span class="pill">08:00–07:59 น.</span></div><div id="dailyVisitorCount" style="font:900 32px Inter;color:#b9784d">—</div><p class="foot">นับผู้เข้าชมไม่ซ้ำตามอุปกรณ์ในรอบวันของประเทศไทย</p></section>
    <section class="feature-card"><div class="cardhead"><h2>⚙️ การตั้งค่าการใช้งาน</h2></div>
-    <div class="theme-toggle"><div><b>ธีมแพลตฟอร์ม</b><div class="foot">ปกติ → พาสเทล → มืด</div></div><button class="btn sm" onclick="cycleCrucibleTheme()">เปลี่ยนธีม</button></div>
-    <div class="theme-toggle"><div><b>การแจ้งเตือน</b><div class="foot">ปิดทั้งข้อความแจ้งเตือนและเสียง</div></div><input id="notifyEnabledToggle" type="checkbox" ${state.preferences.notificationEnabled?'checked':''} onchange="toggleCrucibleNotifications(this.checked)"></div>
+    <div class="theme-toggle"><div><b>ธีมแพลตฟอร์ม</b><div class="foot">เลือกได้ 2 รูปแบบ · ปกติ / มืด</div></div><button class="btn sm" onclick="cycleCrucibleTheme()">เปลี่ยนธีม</button></div>
+    <div class="theme-toggle"><div><b>การแจ้งเตือน</b><div class="foot">เปิดหรือปิดการแจ้งเตือนภายในแอปและเสียง</div></div><input id="notifyEnabledToggle" type="checkbox" ${state.preferences.notificationEnabled?'checked':''} onchange="toggleCrucibleNotifications(this.checked)"></div>
    </section>
    <section class="feature-card"><div class="cardhead"><h2>🎵 ขอเลื่อน / ขอเพลงประจำแมตช์</h2></div><div class="field"><label>ทีม</label><select id="matchRequestTeam" class="control">${teamOptions()}</select></div><div class="field"><label>ข้อความถึงแอดมิน / เพลงที่ต้องการ</label><textarea id="matchRequestText" class="control" rows="3" placeholder="ระบุเหตุผลที่ขอเลื่อน หรือชื่อเพลงและรายละเอียด"></textarea></div><button class="btn primary" onclick="sendMatchRequest()">ส่งข้อความถึง Admin</button></section>
    <section class="feature-card"><div class="cardhead"><h2>⚽ ONANA PLAY · เข้ากลุ่มเตะบอลวันปกติ</h2></div><img src="images/menubox6.webp" alt="ONANA PLAY" style="display:block;width:100%;max-height:150px;object-fit:cover;border-radius:12px;margin:8px 0"><p class="foot">ติดตามข่าวสารการเตะบอล ณ สนามสาธิต มช. ทุกวันพุธ ศุกร์ เสาร์ และอาทิตย์</p><div class="qr-pair"><div><img src="images/qrcodeonana.webp" alt="QR Facebook group"><p><a href="https://www.facebook.com/groups/satitcmu/" target="_blank" rel="noopener">Facebook Group ↗</a></p></div><div><img src="images/qrcodeonanaline.webp" alt="QR LINE"><p><a href="https://line.me/ti/p/YH_uV3xRRK" target="_blank" rel="noopener">LINE Group ↗</a></p></div></div><button class="btn" onclick="this.closest('.feature-card').remove()">ปิดหน้าต่างนี้</button></section>
@@ -2361,7 +2361,7 @@ body[data-theme="dark"] #crucibleFlickerLayer{mix-blend-mode:screen;opacity:.38}
  const PRESETS=window.__cruciblePRESETS||[], TACTIC_FIELDS=window.__crucibleTACTIC_FIELDS||[];
  const pageLabels=['แมตช์เดย์ที่ 29 พ.ย.','แมตช์เดย์ที่ 5 ธ.ค.','แมตช์เดย์ที่ 5 ธ.ค.'];
  let bestViewPage=null, drinkCard=null, drinkPlaceholder=null, drinkModal=null;
- let homeMatchCursor=0, strategyExpanded=-1;
+ let strategyExpanded=-1;
 
  // Efficient canvas animation: bounded DPR, throttled updates, and pause while hidden.
  function initFlicker(){
@@ -2460,16 +2460,10 @@ body[data-theme="dark"] #crucibleFlickerLayer{mix-blend-mode:screen;opacity:.38}
   const prev=dayList.findIndex(x=>x.i===m.i)>0,next=dayList.findIndex(x=>x.i===m.i)<dayList.length-1;
   return `<div class="match-admin-order"><button class="btn sm" ${prev?'':'disabled'} onclick="moveCrucibleFixture(${m.i},-1)">↑ เลื่อนขึ้น</button><button class="btn sm" ${next?'':'disabled'} onclick="moveCrucibleFixture(${m.i},1)">↓ เลื่อนลง</button><span class="time-edit">เวลา <input type="time" id="matchStart_${m.i}" value="${escv(m.start||'')}"> – <input type="time" id="matchEnd_${m.i}" value="${escv(m.end||'')}"><button class="btn sm primary" onclick="saveCrucibleMatchTime(${m.i})">บันทึกเวลา</button></span></div>`;
  }
+ // Legacy pager disabled: the canonical matchday renderer displays every fixture at once.
  function renderHomeMatchPager(){
-  const host=$('homeMatches');if(!host||typeof window.__crucibleUpdatedMatchHTML!=='function')return;
-  const list=dayFixtures();
-  homeMatchCursor=Math.max(0,Math.min(homeMatchCursor,Math.max(0,list.length-1)));
-  if(!list.length){host.innerHTML='<div class="empty">ไม่พบโปรแกรมในวันแข่งขันนี้</div>';return}
-  const m=list[homeMatchCursor],match=window.__crucibleUpdatedMatchHTML(m);
-  const decorated=match.replace('</article>',adminMatchTools(m,list)+'</article>');
-  host.innerHTML=`<div class="home-match-pager"><button class="btn sm" ${homeMatchCursor===0?'disabled':''} onclick="changeHomeMatch(-1)">← ก่อนหน้า</button><div class="pager-label">คู่ที่ ${homeMatchCursor+1} / ${list.length}<br>${escv(m.start||'')} น.</div><button class="btn sm" ${homeMatchCursor>=list.length-1?'disabled':''} onclick="changeHomeMatch(1)">ถัดไป →</button></div>${decorated}<div class="foot" style="text-align:center;margin-top:8px">โปรแกรมประจำวันที่ ${escv(typeof dateLabel==='function'?dateLabel(state.selectedMatchday):state.selectedMatchday)}</div>`;
+  if(typeof window.renderSchedule==='function')window.renderSchedule();
  }
- window.changeHomeMatch=function(d){const list=dayFixtures();homeMatchCursor=Math.max(0,Math.min(list.length-1,homeMatchCursor+Number(d)));renderHomeMatchPager()};
  const oldRenderSelected=window.renderSchedule;
  function wrapScheduleRender(){
   if(typeof oldRenderSelected==='function')oldRenderSelected();
@@ -2478,7 +2472,7 @@ body[data-theme="dark"] #crucibleFlickerLayer{mix-blend-mode:screen;opacity:.38}
  window.renderSchedule=wrapScheduleRender;
  try{const prevRenderSchedule=renderSchedule;renderSchedule=function(){prevRenderSchedule();renderHomeMatchPager()}}catch(e){}
  const oldApplyNext=window.applyNextMatchday;
- window.applyNextMatchday=function(v){homeMatchCursor=0;if(typeof oldApplyNext==='function')oldApplyNext(v);renderHomeMatchPager()};
+ window.applyNextMatchday=function(v){if(typeof oldApplyNext==='function')oldApplyNext(v);renderHomeMatchPager()};
 
  // Three best-player pages. Existing records migrate to page one without data loss.
  function ensureBestPages(){
@@ -3162,6 +3156,101 @@ body[data-theme="dark"] footer.foot{background:#171b32!important;color:#c8cce2!i
  else setTimeout(init,250);
  // Re-apply after any delayed legacy UI installer has run.
  setTimeout(()=>{try{applyMatchdayUI();renderAutomaticScorers();renderDailyVisitorCard();organizeDrawer();refreshDailyVisitors()}catch(e){}},1300);
+})();
+</script>
+
+
+<style id="crucible-single-renderer-and-user-preferences">
+.home-match-pager,.pager-label{display:none!important}
+#homeMatches .matchday-all-list{display:grid;gap:9px}
+#homeMatches .matchday-all-list>.match{margin:0}
+#homeMatches .match-admin-actions{display:flex;flex-wrap:wrap;gap:7px}
+#homeMatches .score-edit-pair{display:flex;align-items:end;gap:6px;flex-wrap:wrap}
+#homeMatches .score-edit-pair label{display:grid;gap:4px;font-size:10px;min-width:70px}
+#homeMatches .score-edit-pair input{width:76px;min-height:34px}
+#homeMatches .match-status-select{max-width:125px}
+#homeMatches .match-admin-order{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+#homeMatches .matchday-all-list .match{width:100%;min-width:0}
+#drawerSettingsSlot .theme-toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 10px;border:1px solid #e8e6ed;border-radius:12px;margin:8px 0;background:#faf9fc}
+#drawerSettingsSlot .theme-toggle>div{min-width:0}
+#drawerSettingsSlot .theme-toggle b{font-size:12px}
+#drawerSettingsSlot .theme-toggle .foot{font-size:10px;line-height:1.5}
+#drawerSettingsSlot .toggle-switch{width:50px;height:29px}
+#drawerSettingsSlot .toggle-switch:after{width:23px;height:23px}
+body[data-theme="dark"] #drawerSettingsSlot .theme-toggle{background:#1c2340!important;border-color:#354166!important;color:#f2f3ff!important}
+body[data-theme="dark"] #drawerSettingsSlot .theme-toggle .foot{color:#b7bfdc!important}
+</style>
+<script id="crucible-final-consolidation">
+(function(){
+ 'use strict';
+ const $=id=>document.getElementById(id),PREF_KEY='crucible-user-preferences-v1';
+ const DAYS=[
+  {date:'2026-11-29',short:'แมตช์เดย์ 1',label:'แมตช์เดย์ 1 · อาทิตย์ที่ 29 พ.ย.'},
+  {date:'2026-12-05',short:'แมตช์เดย์ 2',label:'แมตช์เดย์ 2 · เสาร์ที่ 5 ธ.ค.'},
+  {date:'2026-12-06',short:'แมตช์เดย์ 3',label:'แมตช์เดย์ 3 · อาทิตย์ที่ 6 ธ.ค.'}
+ ];
+ function readPrefs(){try{const p=JSON.parse(localStorage.getItem(PREF_KEY)||'{}');return {theme:['normal','dark'].includes(p.theme)?p.theme:null,notificationEnabled:typeof p.notificationEnabled==='boolean'?p.notificationEnabled:null}}catch(e){return {theme:null,notificationEnabled:null}}}
+ function storePrefs(){try{localStorage.setItem(PREF_KEY,JSON.stringify({theme:state.preferences.theme==='dark'?'dark':'normal',notificationEnabled:state.preferences.notificationEnabled!==false}))}catch(e){}}
+ function syncSwitches(){
+  const th=$('themeOnOff'),nt=$('notifyOnOff');
+  if(th){const on=document.body.dataset.theme==='dark';th.setAttribute('aria-checked',String(on));th.title=on?'เปลี่ยนเป็นธีมปกติ':'เปลี่ยนเป็นธีมมืด'}
+  if(nt){const on=state.preferences?.notificationEnabled!==false;nt.setAttribute('aria-checked',String(on));nt.title=on?'ปิดการแจ้งเตือน':'เปิดการแจ้งเตือน'}
+ }
+ function restorePrefs(){
+  state.preferences=state.preferences||{};const p=readPrefs();
+  if(p.theme)state.preferences.theme=p.theme;
+  if(p.notificationEnabled!==null)state.preferences.notificationEnabled=p.notificationEnabled;
+  document.body.dataset.theme=state.preferences.theme==='dark'?'dark':'normal';syncSwitches();
+ }
+ window.setCrucibleDarkMode=function(on){
+  state.preferences=state.preferences||{};state.preferences.theme=on?'dark':'normal';
+  document.body.dataset.theme=state.preferences.theme;storePrefs();syncSwitches();
+  if(typeof toast==='function')toast(on?'เปิดธีมมืดแล้ว':'เปลี่ยนเป็นธีมปกติแล้ว');
+ };
+ window.cycleCrucibleTheme=function(){window.setCrucibleDarkMode(document.body.dataset.theme!=='dark')};
+ window.toggleCrucibleNotifications=function(on){
+  state.preferences=state.preferences||{};state.preferences.notificationEnabled=!!on;
+  storePrefs();syncSwitches();if(typeof toast==='function')toast(on?'เปิดการแจ้งเตือนในแอปแล้ว':'ปิดการแจ้งเตือนในแอปแล้ว');
+ };
+ const originalOpenNotifications=window.openNotifications;
+ window.openNotifications=function(){
+  if(state.preferences?.notificationEnabled===false){if(typeof toast==='function')toast('คุณปิดการแจ้งเตือนไว้ สามารถเปิดได้จากการตั้งค่าการใช้งาน');return}
+  if(typeof originalOpenNotifications==='function')return originalOpenNotifications();
+ };
+ const originalRenderNotificationCount=window.renderNotificationCount;
+ window.renderNotificationCount=function(){
+  if(state.preferences?.notificationEnabled===false){const badge=$('notifyCount');if(badge){badge.textContent='0';badge.classList.remove('on')}return}
+  if(typeof originalRenderNotificationCount==='function')return originalRenderNotificationCount();
+ };
+ function renderDayTabs(){
+  const day=DAYS.find(d=>d.date===state.selectedMatchday)||DAYS[2];
+  document.querySelectorAll('#homeMatches .home-matchday-nav,#scheduleList .home-matchday-nav').forEach(nav=>{
+   nav.innerHTML=`<div class="home-matchday-tabs">${DAYS.map(d=>`<button type="button" class="btn sm ${d.date===day.date?'active':''}" onclick="selectCrucibleMatchday('${d.date}')">${d.short}</button>`).join('')}</div><div class="day-current">${day.label}<br><span class="muted" style="font-size:10px;font-weight:500">โปรแกรมทั้งหมด ${(typeof schedule==='function'?schedule():[]).filter(m=>m.date===day.date).length} คู่</span></div>`;
+  });
+ }
+ const canonicalSchedule=window.renderSchedule;
+ function renderAllFixtures(){if(typeof canonicalSchedule==='function')canonicalSchedule();renderDayTabs();syncSwitches()}
+ window.selectCrucibleMatchday=async function(date){
+  if(!DAYS.some(d=>d.date===date))return;state.selectedMatchday=date;
+  try{localStorage.setItem('crucible3-state',JSON.stringify(state))}catch(e){}
+  if(typeof save==='function'){try{await save()}catch(e){console.error('Save selected matchday',e)}}
+  renderAllFixtures();if(typeof updateCountdown==='function')updateCountdown();
+ };
+ if(typeof canonicalSchedule==='function')window.renderSchedule=function(){canonicalSchedule();renderDayTabs()};
+ const previousRender=window.render;
+ if(typeof previousRender==='function')window.render=function(){restorePrefs();previousRender();renderDayTabs();syncSwitches()};
+ function init(){
+  restorePrefs();renderAllFixtures();
+  const settings=$('drawerSettingsSlot')?.querySelector('.settings-in-drawer');
+  if(settings){
+   const rows=settings.querySelectorAll('.theme-toggle');
+   if(rows[0]){const d=rows[0].querySelector('.foot');if(d)d.textContent='เลือกได้ 2 รูปแบบ · ปกติ / มืด'}
+   if(rows[1]){const d=rows[1].querySelector('.foot');if(d)d.textContent='เปิดหรือปิดการแจ้งเตือนภายในแอปและเสียง'}
+  }
+  syncSwitches();
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(init,300),{once:true});else setTimeout(init,300);
+ setTimeout(init,1400);
 })();
 </script>
 
